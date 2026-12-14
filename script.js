@@ -1,43 +1,36 @@
 console.log("script.js loaded");
-function getExperience(startDate)
-{
-    const start = new Date(startDate);
+
+function getExperience(startYear, startMonth) {
     const today = new Date();
 
-    let years = today.getFullYear() - start.getFullYear();
-    let months = today.getMonth() - start.getMonth();
+    const currentYear = today.getFullYear();
+    const currentMonth = today.getMonth() + 1;
 
-    if (months < 0)
-    {
-        years--;
-        months += 12;
-    }
+    const totalMonths =
+        (currentYear - startYear) * 12 + (currentMonth - startMonth);
+
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
 
     return `${years}年${months}ヶ月`;
 }
 
-function setExperience(id,startDate){
-    const element = document.getElementById(id);
+function setExperience(element)
+{
+    const startDate = element.dataset.startDate;
 
-    if (element){
-        element.textContent = getExperience(startDate);
-    }
+    if (!startDate)return;
+
+    const [year , month] = startDate.split("-").map(Number);
+
+
+    //element.textContent = `(${getExperience(startDate)})`;
+    element.textContent = `使用期間: ${year} 年 ${month} 月 ~ 現在 (${getExperience(year,month)})`
 }
 
+const experienceElements =
+    document.querySelectorAll(".experience");
 
-setExperience("csharp-experience","2025-08-01");
-
-setExperience("unity-experience","2025-08-01");
-
-setExperience("python-experience","2026-04-01");
-
-setExperience("c-experience","2026-06-01");
-
-setExperience("cpp-experience","2025-11-01");
-
-setExperience("swift-experience","2025-10-01");
-
-setExperience("blender-experience","2026-01-01");
-
-setExperience("htmlcss-experience","2026-05-01");
-
+experienceElements.forEach((element) => {
+    setExperience(element);
+});
