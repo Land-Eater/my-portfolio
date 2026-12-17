@@ -1,0 +1,211 @@
+/* Content viewport gate geometry and phase styling. */
+@media (prefers-reduced-motion: no-preference) {
+    html.gate-arriving :is(.workspace-panel, .project-sections) {
+        visibility: hidden;
+    }
+
+    .system-gate {
+        position: fixed;
+        z-index: 8;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        pointer-events: none;
+        container-type: size;
+        --gate-ink: color-mix(in srgb, #090705 88%, var(--page));
+    }
+
+    .gate-field {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse, var(--content-dark), var(--gate-ink) 58%);
+    }
+
+    .gate-flash,
+    .gate-scan,
+    .gate-circuit {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .gate-flash {
+        inset: 0;
+        background: radial-gradient(ellipse at center, #fff9, var(--light-bloom) 18%, transparent 57%);
+        mix-blend-mode: screen;
+    }
+
+    .gate-scan {
+        inset-inline: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--light-core) 25%, #fff 49%, var(--light-core) 75%, transparent);
+        box-shadow: 0 0 7px var(--accent);
+    }
+
+    .gate-scan-top { top: 24%; }
+    .gate-scan-bottom { top: 76%; }
+
+    .gate-circuit {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: var(--content-edge);
+        stroke-width: 1;
+    }
+
+    .gate-circuit path { vector-effect: non-scaling-stroke; }
+    .gate-packets {
+        stroke: var(--light-core);
+        stroke-width: 2;
+        stroke-dasharray: .075 .925;
+        filter: drop-shadow(0 0 3px var(--accent));
+    }
+
+    .gate-device {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        width: min(32cqmin, 9rem);
+        aspect-ratio: 1;
+        transform-origin: center;
+        fill: none;
+    }
+
+    .gate-diamond,
+    .gate-brackets,
+    .gate-ticks { display: none; }
+
+    .system-gate:is([data-mode="page"], [data-mode="startup"]) .gate-device {
+        width: min(48cqmin, 13.5rem);
+    }
+
+    .system-gate:is([data-mode="page"], [data-mode="startup"]) :is(.gate-diamond, .gate-brackets, .gate-ticks) {
+        display: block;
+        stroke: var(--bright);
+        stroke-width: 1.25;
+    }
+
+    .system-gate:is([data-mode="page"], [data-mode="startup"]) .gate-ticks {
+        stroke-dasharray: .25 .75;
+        opacity: .65;
+        /* Rotate around the circle bounds, including the offset SVG viewBox. */
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: gate-tick-turn calc(900ms * var(--gate-time-scale)) linear infinite;
+    }
+
+    .gate-seed { fill: var(--light-core); stroke: none; filter: drop-shadow(0 0 8px var(--accent)); }
+    .gate-symbol { stroke: var(--light-core); stroke-width: 7; filter: drop-shadow(0 0 5px var(--light-bloom)); }
+    .gate-symbol-bridge { stroke: var(--accent); stroke-width: 3; }
+
+    .gate-status {
+        position: absolute;
+        top: calc(50% + min(14cqmin, 4rem));
+        color: var(--bright);
+        font: 650 0.67rem / 1.5 var(--label-font);
+        letter-spacing: 0.22em;
+    }
+
+    .system-gate:is([data-mode="page"], [data-mode="startup"]) .gate-status {
+        top: calc(50% + min(26cqmin, 7rem));
+    }
+
+    .system-gate[data-phase="expand"] .gate-field { animation: gate-expand var(--gate-expand-time) ease-in both; }
+    .system-gate[data-phase="expand"] .gate-device { animation: gate-assemble var(--gate-expand-time) cubic-bezier(.2,.75,.25,1) both; }
+    .system-gate[data-phase="expand"] .gate-seed { animation: gate-seed calc(295ms * var(--gate-time-scale, 1)) ease-out both; }
+    .system-gate[data-phase="expand"] .gate-symbol { animation: gate-symbol-in calc(140ms * var(--gate-time-scale, 1)) ease-out calc(190ms * var(--gate-time-scale, 1)) both; }
+    .system-gate[data-phase="expand"] .gate-status { animation: gate-light-in calc(110ms * var(--gate-time-scale, 1)) ease-out calc(185ms * var(--gate-time-scale, 1)) both; }
+    .system-gate:is([data-phase="active"], [data-phase="release"]) .gate-seed { opacity: 0; }
+    .system-gate[data-phase="release"] .gate-field { animation: gate-field-forward var(--gate-release-time) ease-in both; }
+    .system-gate[data-phase="release"] .gate-device { animation: gate-dive var(--gate-release-time) ease-in both; }
+    .system-gate[data-phase="release"] .gate-status { animation: gate-fade calc(240ms * var(--gate-time-scale, 1)) ease-in both; }
+
+    [data-gate-content="collapse"] {
+        animation: gate-content-collapse var(--gate-collapse-time) cubic-bezier(.45,0,.82,.75) both;
+    }
+
+    [data-gate-content="reconstruct"] > :not(.panel-backdrop) {
+        animation: gate-content-rebuild var(--gate-reconstruct-time) cubic-bezier(.15,.65,.35,1) backwards !important;
+    }
+
+    [data-gate-content="reconstruct"] > :is(.archive, .profile, .skills-database, .settings-controls) {
+        animation-name: gate-content-rebuild-offset !important;
+    }
+
+    .system-gate:is([data-phase="deactivate"], [data-phase="converge"], [data-phase="online"]) .gate-device {
+        opacity: 0;
+    }
+
+    .system-gate[data-phase="deactivate"] .gate-field {
+        opacity: 0;
+    }
+
+    .system-gate[data-phase="deactivate"] .gate-scan {
+        animation: gate-scan-across var(--gate-deactivate-time) ease-out both;
+    }
+
+    .system-gate[data-phase="deactivate"] .gate-scan-bottom {
+        animation-direction: reverse;
+    }
+
+    .system-gate[data-phase="converge"] .gate-field {
+        animation: gate-light-in var(--gate-converge-time) ease-in both;
+    }
+
+    .system-gate[data-phase="converge"] .gate-circuit {
+        animation: gate-lines-in var(--gate-converge-time) ease-out both;
+    }
+
+    .system-gate[data-phase="form"] .gate-flash {
+        animation: gate-local-flash var(--gate-form-time) ease-out both;
+    }
+
+    .system-gate[data-phase="form"] .gate-device {
+        animation: gate-assemble var(--gate-form-time) cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .system-gate:is([data-phase="form"], [data-phase="expand"]) :is(.gate-diamond, .gate-brackets, .gate-symbol path) {
+        animation: gate-trace var(--gate-form-time) ease-out both;
+    }
+
+    .system-gate[data-phase="form"] .gate-symbol path:nth-child(2) {
+        animation-delay: calc(17ms * var(--gate-time-scale));
+    }
+
+    .system-gate[data-phase="form"] .gate-symbol path:nth-child(3) {
+        animation-delay: calc(33ms * var(--gate-time-scale));
+    }
+
+    .system-gate:is([data-phase="form"], [data-phase="transfer"], [data-phase="arrival"]) .gate-circuit {
+        opacity: .85;
+    }
+
+    .system-gate:is([data-phase="transfer"], [data-phase="arrival"]) .gate-packets {
+        animation: gate-packet-travel calc(260ms * var(--gate-time-scale)) linear infinite;
+    }
+
+    .system-gate:is([data-phase="transfer"], [data-phase="arrival"]) .gate-ticks {
+        animation: gate-tick-turn calc(900ms * var(--gate-time-scale)) linear infinite;
+    }
+
+    .system-gate[data-phase="reconstruct"] .gate-field {
+        animation: gate-field-forward var(--gate-reconstruct-time) ease-in both;
+    }
+
+    .system-gate[data-phase="reconstruct"] .gate-device {
+        animation: gate-dive var(--gate-reconstruct-time) ease-in both;
+    }
+
+    .system-gate[data-phase="reconstruct"] .gate-scan-top {
+        top: 50%;
+        animation: gate-scan-out var(--gate-reconstruct-time) ease-out both;
+    }
+
+    .system-gate[data-phase="reconstruct"] .gate-circuit {
+        animation: gate-circuit-out var(--gate-reconstruct-time) ease-out both;
+    }
+
+    .system-gate[data-phase="online"] .gate-field { opacity: 0; }
+    .system-gate[data-phase="online"] .gate-status { animation: gate-fade var(--gate-online-time) ease-out both; }
+}

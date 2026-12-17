@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>起動演出の確認 | Portfolio</title>
+    <link rel="stylesheet" href="review/player.css?v=1">
+    <script type="module" src="review/player.js?v=4"></script>
+</head>
+<body>
+    <iframe id="preview" title="起動演出のプレビュー"></iframe>
+    <button id="show-controls" type="button" hidden>操作パネルを表示</button>
+    <section class="review-panel" aria-label="起動演出の確認パネル">
+        <header class="drag-handle">
+            <h1>起動演出の確認</h1>
+            <button id="hide-controls" type="button">隠す</button>
+        </header>
+        <p class="review-help">上のバーをドラッグして移動できます。</p>
+        <div class="review-options">
+            <label>画面 <select id="panel" aria-label="画面"><option value="works">Works</option><option value="profile">Profile</option><option value="skills">Skills</option><option value="settings">Settings</option></select></label>
+            <label>速度 <select id="speed" aria-label="速度"><option value="0.25">×0.25</option><option value="0.5">×0.5</option><option value="1" selected>×1</option><option value="2">×2</option></select></label>
+        </div>
+        <p class="review-help">×1は、現在のサイトの演出速度です。</p>
+        <div class="time-display"><output id="time">0.00秒</output><span id="phase">準備中</span></div>
+        <label class="timeline-label" for="timeline">起動からの経過時間</label>
+        <input id="timeline" type="range" min="0" max="14000" step="10" value="0" disabled>
+        <div class="transport">
+            <button id="back-frame" type="button" disabled aria-label="1フレーム戻る">−1コマ</button>
+            <button id="toggle" type="button" disabled>再生</button>
+            <button id="next-frame" type="button" disabled aria-label="1フレーム進む">＋1コマ</button>
+        </div>
+        <div class="replay-buttons">
+            <button id="restart" type="button" disabled>最初から再生</button>
+            <button id="after-percent" type="button" disabled>％表示の直後から再生</button>
+        </div>
+        <div class="review-actions">
+            <button id="scenes" type="button" disabled>場面一覧</button>
+            <button id="copy" type="button" disabled>この時刻のメモをコピー</button>
+        </div>
+        <p id="review-status" role="status">画像とデータを読み込んでいます…</p>
+        <a id="normal-page" href="index.html" target="_blank" rel="noopener noreferrer">通常のページを開く ↗</a>
+    </section>
+    <dialog id="scene-dialog" aria-labelledby="scene-title">
+        <header><h2 id="scene-title">止めた場面の一覧</h2><button id="close-scenes" type="button">閉じる</button></header>
+        <p>場面を選ぶと、その時刻に移動して一時停止します。</p>
+        <div id="scene-grid"></div>
+    </dialog>
+</body>
+</html>

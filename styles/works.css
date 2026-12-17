@@ -1,0 +1,244 @@
+/* Works records, media, metadata and selection controls. */
+.archive {
+    --archive-edge: var(--content-edge);
+    display: grid;
+    align-items: start;
+    gap: 0.55rem;
+    padding: var(--screen-inset);
+}
+
+.archive-views {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: clamp(1.6rem, 4vw, 2.8rem);
+    min-width: 0;
+    padding: clamp(0.75rem, 2vh, 1.4rem);
+    border: 1px solid var(--accent);
+    background: linear-gradient(125deg, var(--panel-fill-light), var(--panel-fill-dark) 88%);
+    box-shadow: inset 0 1px var(--light-bloom), 0 0 15px var(--light-bloom);
+}
+
+.project-record {
+    display: grid;
+    gap: 0.6rem var(--panel-space);
+    min-width: 0;
+}
+
+.archive-views > .project-record {
+    grid-area: 1 / 1;
+}
+
+/* The tallest record sets the frame height at each viewport width. */
+.archive-views > .project-record[hidden] {
+    display: grid !important;
+    visibility: hidden;
+}
+
+.archive-views > .project-record:not([hidden]) {
+    align-self: start;
+}
+
+.record-heading {
+    container-type: inline-size;
+    padding: 0.15rem 0 0;
+}
+
+.stepped-line {
+    display: block;
+    height: 0.5rem;
+    color: var(--bright);
+    background: currentColor;
+    clip-path: polygon(0 66%, 7% 66%, 7% 77%, 35% 77%, calc(35% + 9px) 21%, 70% 21%,
+        70% 0, 100% 0, 100% 37%, 70% 37%, 70% 34%, calc(35% + 10px) 34%,
+        calc(35% + 1px) 91%, 7% 91%, 7% 100%, 0 100%);
+}
+
+.record-heading .stepped-line {
+    margin-top: 0.25rem;
+    background: linear-gradient(90deg, var(--light-core), var(--content-edge) 55%, var(--bright) 95%);
+}
+
+.record-heading h3 {
+    font-size: clamp(1.3rem, 2.8vw, 2.1rem);
+    line-height: 1.16;
+    white-space: nowrap;
+}
+
+.record-heading h3:lang(en) {
+    font-family: var(--display-font);
+    font-size: clamp(1rem, 5.7cqi, 2.1rem);
+    font-weight: 800;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+.record-heading h3 span {
+    color: var(--muted);
+    font-weight: 450;
+}
+
+.record-detail-link {
+    display: inline-flex;
+    justify-self: end;
+    align-self: end;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.38rem 0.72rem;
+    border: 1px solid var(--bright);
+    background: linear-gradient(150deg, var(--control-fill), var(--control-shade));
+    color: var(--light-core);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.record-detail-link span {
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--content-edge);
+    background: var(--control-icon);
+    line-height: 1;
+}
+
+.record-detail-link:hover,
+.record-detail-link:focus-visible {
+    background: linear-gradient(150deg, var(--control-hover), var(--control-hover-shade));
+    box-shadow: 0 0 0.7rem var(--light-bloom);
+}
+
+.record-media {
+    --media-shape: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 1rem 100%, 0 calc(100% - 1rem));
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-width: 0;
+    background: linear-gradient(115deg, var(--light-core), var(--accent) 35%, var(--content-edge) 72%, var(--bright));
+    clip-path: var(--media-shape);
+}
+
+.record-media img {
+    position: absolute;
+    inset: 2px;
+    display: block;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    object-fit: contain;
+    background: var(--page);
+    clip-path: var(--media-shape);
+}
+
+.record-metadata {
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+}
+
+.record-metadata > div {
+    --band-width: 2.75rem;
+    --band-height: 2rem;
+    --band-top: 0.55rem;
+    display: grid;
+    gap: 0.1rem;
+    min-block-size: calc(var(--band-top) + var(--band-height) + var(--panel-cut) + 2px);
+    padding: 0.45rem calc(var(--band-width) + 0.7rem) 0.5rem 0.7rem;
+    overflow-wrap: anywhere;
+}
+
+.record-metadata > div::after {
+    inset: 1px;
+    /* One transparent gap separates the two right-edge contact strips. */
+    background:
+        linear-gradient(var(--contact) 0 calc(50% - 2px), transparent calc(50% - 2px) calc(50% + 2px), var(--contact) calc(50% + 2px))
+            right var(--band-top) / var(--band-width) var(--band-height) no-repeat,
+        linear-gradient(110deg, var(--metadata-fill-light), var(--metadata-fill-dark) 78%);
+}
+
+.record-metadata dt {
+    color: var(--body-label);
+    font: 0.75rem / 1.45 var(--label-font);
+    letter-spacing: 0.07em;
+}
+
+.terminal-nav {
+    flex: 0 1 36rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 3px 0 5px;
+    border-block: 1px solid var(--edge);
+    background: linear-gradient(var(--structure), var(--surface) 48%, var(--page));
+    box-shadow: inset 0 1px var(--light-bloom), inset 0 -2px var(--structure);
+}
+
+.project-options {
+    display: grid;
+    grid-template-columns: repeat(var(--project-count), minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-options li {
+    min-width: 0;
+}
+
+.terminal-nav a,
+.project-options button {
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    padding: 0.5rem clamp(0.3rem, 1.3vw, 1rem);
+    border: 0;
+    background:
+        linear-gradient(118deg, color-mix(in srgb, var(--text) 4%, transparent) 8%, transparent 8.5% 89%, color-mix(in srgb, var(--text) 3%, transparent) 89.5%),
+        linear-gradient(var(--frame-light), var(--structure) 47%, var(--raised) 49%, var(--frame-light));
+    box-shadow: inset 1px 0 var(--light-bloom), inset 0 1px var(--light-bloom), inset 0 -1px var(--dark-detail);
+    color: var(--text);
+    font-size: clamp(0.76rem, 1.35vw, 1rem);
+    font-weight: 690;
+    letter-spacing: 0.055em;
+    line-height: 1.22;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.project-options button {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.terminal-nav a + a,
+.project-options li + li {
+    border-inline-start: 1px solid var(--page);
+}
+
+.terminal-nav a:lang(en),
+.project-options button:lang(en) {
+    font-family: var(--display-font);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.terminal-nav a:hover,
+.project-options button:hover {
+    background: linear-gradient(var(--edge), var(--frame-dark));
+    color: var(--light-core);
+}
+
+.terminal-nav a[aria-current],
+.project-options button[aria-pressed="true"] {
+    background: linear-gradient(var(--control-fill), var(--frame-dark) 55%, var(--content-dark));
+    box-shadow: inset 0 1px var(--content-edge), inset 0 -2px var(--bright), inset 0 -9px 13px -10px var(--accent), 0 0 9px var(--light-bloom);
+    color: var(--light-core);
+}
+
+.terminal-nav a:focus-visible,
+.project-options button:focus-visible {
+    outline-offset: -4px;
+}

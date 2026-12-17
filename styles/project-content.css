@@ -1,0 +1,74 @@
+/* Reading rhythm and Markdown image galleries, shared by every project. */
+.project-page .project-section-body {
+    padding: clamp(1.15rem, 2.8vw, 2rem);
+    line-height: 1.95;
+}
+
+.project-section-body > :is(p, ul, ol, pre),
+.project-copy > p + p {
+    margin-block: 1.2rem 0;
+}
+
+.project-section-body > :first-child {
+    margin-block-start: 0;
+}
+
+.project-section-body > :is(p, ul, ol) {
+    max-width: 66ch;
+    margin-inline: auto;
+}
+
+.project-section-body > h3 {
+    margin-block: 2.6rem 1.25rem;
+    padding-block-end: 0.65rem;
+}
+
+.project-section-body > h4 {
+    max-width: 66ch;
+    margin: 2rem auto 1rem;
+    line-height: 1.8;
+    color: var(--light-core);
+}
+
+.project-section-body li + li {
+    margin-block-start: 0.4rem;
+}
+
+.project-page .project-section .project-illustration {
+    display: block;
+    max-width: 42rem;
+    margin: 1.6rem auto;
+}
+
+.project-section-body > .project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(0.7rem, 2vw, 1.5rem);
+    max-width: 58rem;
+    margin-block: 1.6rem 2rem;
+}
+
+.project-page .project-section .project-gallery > .project-illustration {
+    min-width: 0;
+    margin-block: 0;
+}
+
+.project-section-body pre {
+    margin-block: 1.2rem 1.75rem;
+    padding: 1.25rem;
+    line-height: 1.75;
+}
+
+@media (min-width: 49rem) {
+    .project-overview {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+}
+
+@media (max-width: 35rem) {
+    .project-section-body > .project-gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

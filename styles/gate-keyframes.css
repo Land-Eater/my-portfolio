@@ -1,0 +1,94 @@
+/* Gate assembly, scanning and content mask keyframes. */
+@keyframes gate-expand {
+    0% { clip-path: polygon(50% 49%, 51% 50%, 50% 51%, 49% 50%); }
+    66% { clip-path: polygon(50% -17%, 117% 50%, 50% 117%, -17% 50%); }
+    100% { clip-path: polygon(50% -110%, 180% 50%, 50% 210%, -80% 50%); }
+}
+@keyframes gate-release {
+    from { clip-path: polygon(50% -110%, 180% 50%, 50% 210%, -80% 50%); }
+    65% { opacity: 0.94; clip-path: polygon(50% -10%, 110% 50%, 50% 110%, -10% 50%); }
+    to { opacity: 0; clip-path: polygon(50% 49%, 51% 50%, 50% 51%, 49% 50%); }
+}
+@keyframes gate-assemble { from { transform: scale(.25); } to { transform: none; } }
+@keyframes gate-collapse { to { opacity: 0; transform: rotate(27deg) scale(.38); } }
+@keyframes gate-light-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gate-fade { to { opacity: 0; } }
+@keyframes gate-seed { 0%,100% { opacity: 0; } 26%,52% { opacity: 1; } }
+@keyframes gate-symbol-in { from { opacity: 0; clip-path: inset(0 45%); } to { opacity: 1; clip-path: inset(0); } }
+
+@keyframes gate-content-collapse {
+    0% { clip-path: inset(0); transform: none; }
+    56% { clip-path: inset(27% 0); transform: scaleX(.99); }
+    100% { clip-path: inset(49% 20%); transform: scaleY(.03); opacity: 0; }
+}
+
+@keyframes gate-content-rebuild {
+    from { clip-path: inset(48% 25%); opacity: .22; }
+    68% { clip-path: inset(0 4%); opacity: 1; }
+    to { clip-path: inset(0); opacity: 1; }
+}
+
+@keyframes gate-content-rebuild-offset {
+    0%, 15% { clip-path: inset(44% 30%); opacity: 0; }
+    80% { clip-path: inset(3% 0); opacity: 1; }
+    100% { clip-path: inset(0); opacity: 1; }
+}
+
+@keyframes gate-scan-across {
+    from { clip-path: inset(0 76% 0 0); opacity: 1; }
+    75% { opacity: 1; }
+    to { clip-path: inset(0 0 0 76%); opacity: .35; }
+}
+
+@keyframes gate-lines-in {
+    from { opacity: .35; transform: scale(1.27, 1.85); }
+    to { opacity: .85; transform: none; }
+}
+
+@keyframes gate-local-flash {
+    0%, 100% { opacity: 0; }
+    32% { opacity: 1; }
+}
+
+@keyframes gate-trace {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; stroke: #fff; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes gate-packet-travel {
+    to { stroke-dashoffset: -1; }
+}
+
+@keyframes gate-tick-turn {
+    to { transform: rotate(90deg); }
+}
+
+@keyframes gate-open-display {
+    from { clip-path: inset(0); opacity: 1; }
+    66% { clip-path: inset(0 43%); opacity: .87; }
+    to { clip-path: inset(0 50%); opacity: 0; }
+}
+
+@keyframes gate-split-device {
+    0% { opacity: 1; }
+    65% { opacity: .7; transform: scale(1.18, .09); }
+    100% { opacity: 0; transform: scale(2, .01); }
+}
+
+@keyframes gate-scan-out {
+    from { opacity: 1; transform: scaleX(.04); }
+    66% { opacity: .95; transform: scaleX(1); }
+    to { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes gate-circuit-out {
+    from { opacity: .85; }
+    to { opacity: 0; transform: scale(1.2, 1.18); }
+}
+
+@keyframes gate-dive {
+    from { opacity: 1; transform: scale(1); }
+    35% { opacity: .9; }
+    to { opacity: 0; transform: scale(4.5); }
+}
+

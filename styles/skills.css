@@ -1,0 +1,154 @@
+/* Skills database, records, active badges and dates. */
+#skills .panel-heading {
+    justify-content: space-between;
+    gap: 0.55rem;
+}
+
+.skill-count,
+.skill-selection {
+    color: var(--contact);
+    font: 0.8rem / 1.35 var(--label-font);
+    text-transform: uppercase;
+}
+
+.skill-count {
+    font-size: clamp(0.62rem, 2.4vw, 0.8rem);
+    white-space: nowrap;
+}
+
+.skills-database {
+    display: grid;
+    gap: var(--screen-inset);
+    margin: var(--screen-inset);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+
+.skill-options,
+.skill-records {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-options button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 2.65rem;
+    padding: 0.42rem 0.75rem;
+    border: 1px solid var(--edge);
+    background: color-mix(in srgb, var(--dark-detail) 84%, transparent);
+    color: var(--text);
+    text-align: start;
+    cursor: pointer;
+}
+
+.skill-option-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.8rem;
+    padding-inline-start: 0.55rem;
+    border-inline-start: 3px solid var(--content-edge);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.skill-options button:hover {
+    background: var(--content-dark);
+}
+
+.skill-options button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--active-fill) 90%, transparent);
+    box-shadow: inset 0 0 0 1px var(--light-bloom);
+    color: var(--light-core);
+}
+
+.skill-options button[aria-pressed="true"] .skill-option-label {
+    border-color: var(--bright);
+}
+
+.skill-options button:focus-visible {
+    outline-offset: -4px;
+}
+
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--bright);
+    font: 600 0.68rem / 1.3 var(--label-font);
+    letter-spacing: 0.08em;
+}
+
+.skill-badge::before {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--light-core);
+    box-shadow: 0 0 0 0.2rem var(--light-bloom);
+    content: "";
+}
+
+.skill-option-date {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: var(--body-label);
+    font-size: 0.68rem;
+    white-space: nowrap;
+}
+
+.skill-option-date time,
+.skill-duration {
+    color: var(--body-label);
+    font: 0.78rem / 1.4 var(--label-font);
+}
+
+.skill-display {
+    min-width: 0;
+    padding: var(--panel-space);
+    border: 1px solid var(--content-edge);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--raised) 88%, transparent), color-mix(in srgb, var(--dark-detail) 92%, transparent) 75%);
+}
+
+.skill-selection {
+    margin-block-end: 0.7rem;
+}
+
+.skill-name {
+    display: grid;
+    place-items: center;
+    min-height: clamp(3rem, 11vh, 6rem);
+    padding: 0.4rem;
+    background: var(--page);
+    color: var(--bright);
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.skill-category {
+    margin-block-start: 0.65rem;
+    color: var(--bright);
+    font-size: 0.8rem;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.skill-facts > div {
+    margin-block-start: 0.85rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--edge);
+}
+
+.skill-facts dt {
+    margin-block-end: 0.35rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+}

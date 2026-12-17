@@ -1,0 +1,88 @@
+/* Profile and skills entry choreography and boot synchronization. */
+@media (prefers-reduced-motion: no-preference) {
+    .terminal[data-interactive] #profile:not([hidden]) :is(.profile-portrait, .profile-name, .profile-facts > div, .profile-message) {
+        animation: frame-left calc(175ms * var(--entry-time-scale)) ease-out var(--profile-frame-delay, 0ms) both;
+    }
+
+    .profile-name { --profile-frame-delay: calc(90ms * var(--entry-time-scale)); --profile-text-delay: calc(570ms * var(--entry-time-scale)); }
+    .profile-facts > div { --profile-frame-delay: calc(125ms * var(--entry-time-scale)); --profile-text-delay: calc(612ms * var(--entry-time-scale)); }
+    .profile-facts > div:nth-child(2) { --profile-frame-delay: calc(165ms * var(--entry-time-scale)); --profile-text-delay: calc(654ms * var(--entry-time-scale)); }
+    .profile-facts > div:nth-child(3) { --profile-frame-delay: calc(205ms * var(--entry-time-scale)); --profile-text-delay: calc(696ms * var(--entry-time-scale)); }
+    .profile-message { --profile-frame-delay: calc(245ms * var(--entry-time-scale)); --profile-text-delay: calc(743ms * var(--entry-time-scale)); }
+
+    .terminal[data-interactive] #profile:not([hidden]) :is(.profile-portrait, .profile-name, .profile-facts > div, .profile-message)::after {
+        animation: fill-from-right calc(150ms * var(--entry-time-scale)) ease-out calc(var(--profile-frame-delay, 0ms) + 125ms * var(--entry-time-scale)) both;
+    }
+
+    .terminal[data-interactive] #profile:not([hidden]) .profile-portrait img {
+        animation: content-down calc(180ms * var(--entry-time-scale)) ease-out calc(390ms * var(--entry-time-scale)) both;
+    }
+
+    .terminal[data-interactive] #profile:not([hidden]) :is(.profile-name ruby, .profile-facts dt, .profile-facts dd, .profile-message > *) {
+        animation: content-down calc(160ms * var(--entry-time-scale)) ease-out var(--profile-text-delay) both;
+    }
+
+    .skills-database {
+        --skill-stagger: calc(42ms * var(--entry-time-scale));
+        --skill-frame-time: calc(230ms * var(--entry-time-scale));
+        --skill-text-time: calc(190ms * var(--entry-time-scale));
+        --skill-panel-time: calc(150ms * var(--entry-time-scale));
+        --skill-crt-time: calc(175ms * var(--entry-time-scale));
+        --list-frames-done: calc((var(--skill-count) - 1) * var(--skill-stagger) + var(--skill-frame-time));
+        --list-text-done: calc(var(--list-frames-done) + (var(--skill-count) - 1) * var(--skill-stagger) + var(--skill-text-time));
+        --skill-display-start: max(0ms, calc(var(--list-text-done) - 220ms * var(--entry-time-scale)));
+    }
+
+    .terminal[data-interactive] #skills:not([hidden]) .skill-options li {
+        --skill-frame-delay: calc((var(--skill-count) - var(--skill-index) - 1) * var(--skill-stagger));
+        animation: frame-from-right var(--skill-frame-time) ease-out var(--skill-frame-delay) both;
+    }
+
+    .terminal[data-interactive] #skills:not([hidden]) .skill-options button > span {
+        animation: content-down var(--skill-text-time) ease-out calc(var(--list-frames-done) + var(--skill-index) * var(--skill-stagger)) both;
+    }
+
+    .terminal[data-interactive] #skills:not([hidden]) .skill-display {
+        animation: panel-fade var(--skill-panel-time) ease-out var(--skill-display-start) both;
+    }
+
+    .terminal[data-interactive] #skills:not([hidden]) .skill-records > li:not([hidden]) .skill-name {
+        animation: crt-on var(--skill-crt-time) ease-out calc(var(--skill-display-start) + var(--skill-panel-time)) both;
+    }
+
+    .terminal[data-interactive] #skills:not([hidden]) :is(.skill-selection, .skill-records > li:not([hidden]) .skill-category, .skill-records > li:not([hidden]) .skill-facts) {
+        animation: content-down calc(235ms * var(--entry-time-scale)) ease-out calc(var(--skill-display-start) + var(--skill-panel-time) + var(--skill-crt-time)) both;
+    }
+
+    .terminal[data-interactive] #skills:not([hidden]) .skill-display.is-ready {
+        --entry-time-scale: 1;
+        --skill-panel-time: 150ms;
+        --skill-crt-time: 175ms;
+        --skill-display-start: calc(-1 * var(--skill-panel-time));
+    }
+
+    .terminal[data-interactive] #skills:not([hidden]) .skill-display.is-ready,
+    .terminal[data-interactive] #skills:not([hidden]) .skill-display.is-ready .skill-selection {
+        animation: none;
+    }
+
+    .terminal[data-interactive] #skills:not([hidden]) .skill-position {
+        animation: frame-rise calc(235ms * var(--entry-time-scale)) ease-out calc(var(--skill-display-start) + var(--skill-panel-time) + var(--skill-crt-time)) both;
+    }
+
+    .skill-position span {
+        transition: background-color calc(150ms * var(--entry-time-scale)) ease, box-shadow calc(150ms * var(--entry-time-scale)) ease;
+    }
+
+    html.gate-covered .workspace *,
+    html.gate-covered .workspace *::before,
+    html.gate-covered .workspace *::after,
+    .startup-overlay:not([hidden]) ~ .home-terminal *,
+    .startup-overlay:not([hidden]) ~ .home-terminal *::before,
+    .startup-overlay:not([hidden]) ~ .home-terminal *::after,
+    .home-terminal.is-booted .workspace-panel > :is(.archive, .profile, .skills-database, .settings-controls) *,
+    .home-terminal.is-booted .workspace-panel > :is(.archive, .profile, .skills-database, .settings-controls) *::before,
+    .home-terminal.is-booted .workspace-panel > :is(.archive, .profile, .skills-database, .settings-controls) *::after {
+        animation-play-state: paused !important;
+    }
+}

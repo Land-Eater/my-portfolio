@@ -1,0 +1,41 @@
+/* Shared service icon sizing and the notebook / pen animation. */
+.terminal-footer nav .external-icon {
+    width: clamp(1.8rem, 3.8vw, 2.45rem);
+}
+
+.account-mark {
+    display: block;
+    width: 78%;
+    height: 78%;
+    overflow: visible;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Service-specific frame and signal choreography lives in its own module. */
+.note-pen { fill: var(--content-dark); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-terminal:not(.is-booted) .note-pen {
+        animation: note-writing 7s ease-in-out var(--account-idle-delay, 4.4s) infinite;
+    }
+
+    .home-terminal:not(.is-booted) .note-lines {
+        stroke-dasharray: 100;
+        animation: note-ink 7s ease-in-out var(--account-idle-delay, 4.4s) infinite;
+    }
+}
+
+@keyframes note-writing {
+    0%, 7%, 35%, 100% { transform: translate(0); }
+    12%, 22% { transform: translate(-4px, 1px); }
+    17%, 27% { transform: translate(0, -2px); }
+}
+
+@keyframes note-ink {
+    0%, 6%, 100% { stroke-dashoffset: 0; }
+    7% { stroke-dashoffset: 100; }
+    30%, 99% { stroke-dashoffset: 0; }
+}

@@ -1,0 +1,223 @@
+/* Initial terminal assembly, account construction and workspace initialization. */
+@media (prefers-reduced-motion: no-preference) {
+    .startup-instrument {
+        animation: boot-in calc(480ms * var(--startup-time-scale, 1)) var(--motion-ease, ease-out) both;
+    }
+
+    .startup-dial {
+        animation: dial-lock calc(1100ms * var(--startup-time-scale, 1)) var(--motion-ease, ease-out) both;
+    }
+
+    .startup-overlay[data-phase="ready"] .startup-ring {
+        animation: boot-confirm calc(380ms * var(--startup-time-scale, 1)) ease-out both;
+    }
+
+    .startup-overlay:not([hidden]) ~ .home-terminal {
+        visibility: hidden;
+    }
+
+    .home-terminal.is-booted .workspace-panel {
+        background-image: none;
+        background-color: var(--page);
+    }
+
+    .home-terminal.is-booted .panel-backdrop {
+        visibility: hidden;
+    }
+
+    .home-terminal.is-booted::before,
+    .home-terminal.is-booted::after {
+        --rail-signal-direction: to top;
+        background:
+            linear-gradient(var(--rail-signal-direction), #fff 0 1px, var(--bright) 4px, transparent 1.45rem) no-repeat,
+            linear-gradient(90deg, var(--dark-detail), var(--structure) 38%, var(--edge) 62%, var(--frame-dark));
+        transform-origin: top;
+        animation: boot-rail calc(690ms * var(--startup-time-scale, 1)) var(--motion-ease) calc(155ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted::after {
+        --rail-signal-direction: to bottom;
+        transform-origin: bottom;
+        animation-delay: calc(225ms * var(--startup-time-scale, 1));
+    }
+
+    .home-terminal.is-booted :is(.terminal-header, .terminal-footer) {
+        position: relative;
+    }
+
+    .home-terminal.is-booted :is(.terminal-header, .terminal-footer)::before {
+        content: "";
+        position: absolute;
+        inset: auto 0 -0.28rem;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 5%, var(--accent) 65%, #fff);
+        box-shadow: 0 0 0.45rem var(--light-core);
+        pointer-events: none;
+        transform-origin: left;
+        animation: assembly-signal calc(515ms * var(--startup-time-scale, 1)) ease-out calc(260ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted .terminal-footer::before {
+        inset: -0.28rem 0 auto;
+        transform-origin: right;
+        animation-delay: calc(425ms * var(--startup-time-scale, 1));
+    }
+
+    .home-terminal.is-booted .identity {
+        animation: left-slide-in calc(530ms * var(--startup-time-scale, 1)) var(--motion-ease) calc(360ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted .terminal-nav {
+        animation: assembly-panel calc(520ms * var(--startup-time-scale, 1)) ease-out calc(335ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted .terminal-nav a {
+        animation: content-down calc(325ms * var(--startup-time-scale, 1)) var(--motion-ease) calc(780ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted .terminal-footer {
+        animation: assembly-panel calc(520ms * var(--startup-time-scale, 1)) ease-out calc(325ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted .terminal-footer > .footer-resources {
+        animation: content-down calc(495ms * var(--startup-time-scale, 1)) var(--motion-ease) calc(1030ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted .terminal-footer nav .footer-card,
+    .article-link.is-assembling {
+        --card-start: 0ms;
+        background: color-mix(in srgb, var(--content-dark) 23%, var(--page));
+        animation: boot-account-frame calc(385ms * var(--entry-time-scale)) ease-out calc(var(--card-start) * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal.is-booted .terminal-footer nav .footer-card {
+        --card-start: 610ms;
+    }
+
+    .home-terminal.is-booted .terminal-footer nav .footer-card:nth-child(2) {
+        --card-start: 730ms;
+    }
+
+    .home-terminal.is-booted .terminal-footer nav .footer-card:nth-child(3) {
+        --card-start: 850ms;
+    }
+
+    .home-terminal.is-booted .article-link.is-assembling {
+        --card-start: 875ms;
+    }
+
+    .home-terminal.is-booted .terminal-footer nav .footer-card::before,
+    .article-link.is-assembling::before {
+        content: "";
+        position: absolute;
+        z-index: -2;
+        inset: 1px;
+        background: var(--external-fill);
+        pointer-events: none;
+        animation: frame-left calc(420ms * var(--entry-time-scale)) ease-out calc((var(--card-start) + 135ms) * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal.is-booted .terminal-footer nav .external-trace,
+    .article-link.is-assembling .external-trace {
+        mask: linear-gradient(#000 0 0) right / 100% 100% no-repeat;
+        animation: boot-account-trace calc(290ms * var(--entry-time-scale)) ease-out calc((var(--card-start) + 410ms) * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal.is-booted :is(.external-icon, .external-arrow),
+    .article-link.is-assembling :is(.article-preview, .article-arrow) {
+        animation: boot-account-icon calc(230ms * var(--entry-time-scale)) ease-out calc((var(--card-start) + 625ms) * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal.is-booted :is(.external-service, .external-handle),
+    .article-link.is-assembling .article-caption {
+        animation: left-slide-in calc(270ms * var(--entry-time-scale)) var(--motion-ease) calc((var(--card-start) + 805ms) * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal.is-booted .workspace {
+        animation: boot-workspace calc(2160ms * var(--startup-time-scale, 1)) linear both;
+    }
+
+    .home-terminal.is-booted .workspace::before {
+        content: "";
+        position: absolute;
+        inset-inline: var(--screen-inset);
+        z-index: 4;
+        background: linear-gradient(90deg, transparent, var(--accent) 22%, #fff 71%, transparent);
+        box-shadow: 0 0 0.8rem var(--light-bloom);
+        height: 2px;
+        pointer-events: none;
+        animation: boot-scan calc(475ms * var(--startup-time-scale, 1)) cubic-bezier(.32,.03,.62,1) calc(275ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted .workspace-panel > :is(.archive, .profile, .skills-database, .settings-controls) {
+        visibility: hidden;
+    }
+
+    .home-terminal.is-booted .workspace-panel > .panel-heading {
+        z-index: 4;
+        --heading-draw-time: calc(440ms * var(--startup-time-scale, 1));
+        --heading-sweep-start: 575ms;
+        --heading-sweep-time: 745ms;
+    }
+
+    .home-terminal.is-booted .panel-heading::after {
+        background:
+            linear-gradient(90deg, transparent 24%, var(--light-bloom) 41%, var(--light-core) 49%, #fff 50%, var(--light-bloom) 54%, transparent 72%)
+                no-repeat -120% center / 155% 100%,
+            linear-gradient(100deg, var(--content-dark), var(--surface) 53%, var(--raised));
+        animation:
+            heading-frame-in var(--heading-draw-time) ease-out both,
+            boot-heading-sweep calc(var(--heading-sweep-time) * var(--startup-time-scale, 1)) linear calc(var(--heading-sweep-start) * var(--startup-time-scale, 1)) both;
+    }
+
+    .home-terminal.is-booted .panel-heading > :is(h2, .skill-count) {
+        animation-duration: calc(280ms * var(--startup-time-scale, 1));
+        animation-delay: calc((var(--heading-sweep-start) + var(--heading-sweep-time)) * var(--startup-time-scale, 1));
+    }
+
+    .home-terminal.is-booted .boot-module {
+        position: absolute;
+        z-index: 3;
+        inset: calc(var(--screen-inset) + 2.65rem) var(--screen-inset) var(--screen-inset);
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+    }
+
+    .boot-module::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border: 1px solid var(--content-edge);
+        background: linear-gradient(125deg, var(--content-dark), var(--surface) 70%);
+        animation: assembly-panel calc(590ms * var(--startup-time-scale, 1)) ease-out calc(240ms * var(--startup-time-scale, 1)) both;
+    }
+
+    .boot-indicator {
+        display: grid;
+        justify-items: center;
+        gap: 0.65rem;
+        color: var(--bright);
+        font: 650 0.68rem / 1.3 var(--label-font);
+        letter-spacing: 0.22em;
+        text-align: center;
+    }
+
+    .boot-loading-ring {
+        width: clamp(2.6rem, 7vw, 3.85rem);
+        aspect-ratio: 1;
+        border: 2px solid var(--content-edge);
+        border-block-start-color: var(--light-core);
+        border-inline-end-color: var(--accent);
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 4px var(--dark-detail), inset 0 0 0 5px var(--content-edge), 0 0 0.55rem var(--light-bloom);
+        animation: boot-loading-turn calc(990ms * var(--startup-time-scale, 1)) linear infinite;
+    }
+
+    .home-terminal[data-interactive] .panel-heading.is-powered > :is(h2, .skill-count),
+    .home-terminal[data-interactive] .panel-heading.is-powered::before,
+    .home-terminal[data-interactive] .panel-heading.is-powered::after {
+        animation: none;
+    }
+}

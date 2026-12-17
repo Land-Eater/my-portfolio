@@ -1,0 +1,133 @@
+/* Theme colors, typography, resets and accessibility. */
+:root {
+    color-scheme: dark;
+    --page: #0b0908;
+    --surface: #161210;
+    --raised: #211a16;
+    --line: #47352a;
+    --structure: #342820;
+    --edge: #6a4731;
+    --frame-light: #392a20;
+    --frame-dark: #231912;
+    --content-light: #7d421f;
+    --content-dark: #462817;
+    --content-edge: #ad6536;
+    --panel-fill-light: color-mix(in srgb, var(--content-light) 80%, transparent);
+    --panel-fill-dark: color-mix(in srgb, var(--content-dark) 80%, transparent);
+    --text: #efe8de;
+    --muted: #c5bdb1;
+    --accent: #ff902f;
+    --bright: #ffb56b;
+    --light-core: #ffd19a;
+    --light-bloom: #ff902f38;
+    --dark-detail: #170f0b;
+    --panel-edge: #8a674a;
+    --contact: #e09959;
+    --body-label: #ffe0bd;
+    --metadata-fill-light: #8c4a242e;
+    --metadata-fill-dark: #28170e2e;
+    --control-fill: #723c1c;
+    --control-shade: #442616;
+    --control-icon: #2b180e;
+    --control-hover: #82451d;
+    --control-hover-shade: #522c16;
+    --active-fill: #613310;
+    --data-space: #100a07;
+    --data-background-blend: normal;
+    --label-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --display-font: "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+
+:root[data-theme="blue"] {
+    --page: #060c11;
+    --surface: #0b151d;
+    --raised: #101d27;
+    --line: #284b60;
+    --structure: #172e3d;
+    --edge: #396681;
+    --frame-light: #213847;
+    --frame-dark: #101d27;
+    --content-light: #284b60;
+    --content-dark: #142b3a;
+    --content-edge: #5598b5;
+    --text: #d5f2fa;
+    --muted: #abcedb;
+    --accent: #83d9f5;
+    --bright: #9de5fa;
+    --light-core: #b8efff;
+    --light-bloom: #83d9f538;
+    --dark-detail: #081219;
+    --panel-edge: #4c7890;
+    --contact: #75c1df;
+    --body-label: #c5eaf7;
+    --metadata-fill-light: #35607b45;
+    --metadata-fill-dark: #09182140;
+    --control-fill: #23485c;
+    --control-shade: #132b3b;
+    --control-icon: #102532;
+    --control-hover: #305972;
+    --control-hover-shade: #17364a;
+    --active-fill: #214354;
+    --data-space: #102b42;
+    --data-background-blend: luminosity;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--content-dark) 66%, var(--page)),
+        var(--page) 35% 65%,
+        color-mix(in srgb, var(--content-dark) 66%, var(--page))) fixed;
+    font-family: system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.55;
+}
+
+h1, h2, h3, p, dl, dd {
+    margin: 0;
+}
+
+a {
+    color: var(--bright);
+    text-underline-offset: 0.25em;
+}
+
+button {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--bright);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 2;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    padding: 0.6rem 1rem;
+    background: var(--page);
+    transform: translateY(calc(-100% - 1.5rem));
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

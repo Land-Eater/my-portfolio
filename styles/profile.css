@@ -1,0 +1,141 @@
+/* Profile identity, portrait and introduction. */
+.profile {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(10rem, 21vh, 15rem)) minmax(0, 1fr);
+    gap: var(--screen-inset) var(--panel-space);
+    align-content: start;
+    padding: var(--screen-inset) var(--screen-inset) clamp(3.75rem, 9vh, 5rem);
+}
+
+.profile-portrait,
+.profile-name,
+.profile-facts > div,
+.profile-message {
+    --profile-cut: 0.85rem;
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--content-edge);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--profile-cut)), calc(100% - var(--profile-cut)) 100%, 0 100%);
+    background:
+        linear-gradient(135deg, transparent calc(50% - 1px), var(--content-edge) 50%, transparent calc(50% + 1px)) bottom right / var(--profile-cut) var(--profile-cut) no-repeat,
+        linear-gradient(125deg, var(--panel-fill-light), var(--panel-fill-dark) 70%);
+    box-shadow: inset 0 1px color-mix(in srgb, var(--light-core) 32%, transparent), inset 0 0 0 3px var(--page);
+}
+
+.profile-portrait::after,
+.profile-name::after,
+.profile-facts > div::after,
+.profile-message::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-block-start: 1px solid color-mix(in srgb, var(--bright) 28%, transparent);
+    border-inline-start: 1px solid color-mix(in srgb, var(--bright) 45%, transparent);
+    pointer-events: none;
+}
+
+.profile-name::before,
+.profile-message::before {
+    content: "";
+    position: absolute;
+    inset: 5px 5px auto auto;
+    width: clamp(1.75rem, 6vw, 4.5rem);
+    height: 0.3rem;
+    background: repeating-linear-gradient(130deg, transparent 0 4px, var(--content-edge) 4px 6px);
+    pointer-events: none;
+}
+
+.profile-portrait {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    aspect-ratio: 1;
+    padding: clamp(0.65rem, 1.8vw, 1.15rem);
+}
+
+.profile-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    clip-path: circle(49%);
+}
+
+.profile-portrait::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0.55rem;
+    border: 1px dashed color-mix(in srgb, var(--light-core) 42%, transparent);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--panel-fill-light), transparent 72%);
+}
+
+.profile-identity {
+    display: grid;
+    grid-template-rows: minmax(3.3rem, 1fr) auto;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.profile-name {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    padding: 0.55rem clamp(0.75rem, 2vw, 1.5rem);
+    font-size: clamp(1.55rem, 3.4vw, 2.65rem);
+    letter-spacing: 0.075em;
+    line-height: 1.2;
+}
+
+.profile-name ruby {
+    ruby-position: over;
+    white-space: nowrap;
+}
+
+.profile-name rt {
+    color: var(--light-core);
+    font: 500 clamp(0.72rem, 1.3vw, 0.95rem) / 1.4 var(--label-font);
+    letter-spacing: 0.08em;
+}
+
+.profile-facts {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.profile-facts > div {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.4rem clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.profile-facts dt,
+.profile-message h3 {
+    color: var(--light-core);
+    font: 650 0.8rem / 1.5 var(--label-font);
+    letter-spacing: 0.08em;
+}
+
+.profile-message {
+    grid-column: 1 / -1;
+    padding: clamp(0.75rem, 2vw, 1.3rem);
+    line-height: 1.8;
+}
+
+.profile-message h3 {
+    margin-block-end: 0.5rem;
+    padding-block-end: 0.35rem;
+    border-block-end: 1px solid var(--content-edge);
+}
+
+.profile-message p + p {
+    margin-block-start: 0.35rem;
+}
+
+.profile-status,
+.skill-message {
+    margin: var(--screen-inset);
+    padding: var(--screen-inset);
+}

@@ -1,0 +1,173 @@
+/* Hover feedback, heading reveal, background movement and settings signals. */
+.settings-signal,
+.boot-module {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .terminal {
+        --motion-ease: cubic-bezier(0.21, 0.7, 0.23, 1);
+    }
+
+    .terminal-nav a,
+    .project-options button,
+    .skill-options button,
+    .record-detail-link,
+    .terminal-footer nav a,
+    .theme-options label,
+    .article-controls button,
+    .article-link {
+        transition: border-color 150ms ease, color 150ms ease, box-shadow 210ms ease;
+    }
+
+    .record-detail-link span,
+    .external-icon,
+    .external-arrow,
+    .article-arrow {
+        transition: transform 190ms var(--motion-ease);
+    }
+
+    .project-record .record-detail-link:is(:hover, :focus-visible) span,
+    .article-link:is(:hover, :focus-visible) .article-arrow {
+        transform: translateX(0.18rem);
+    }
+
+    .project-page .record-detail-link:is(:hover, :focus-visible) span {
+        transform: translateX(-0.18rem);
+    }
+
+    .terminal-footer nav a:is(:hover, :focus-visible) .external-icon {
+        transform: translateY(-2px);
+    }
+
+    .terminal-footer nav a:is(:hover, :focus-visible) .external-arrow {
+        transform: translate(2px, -2px);
+    }
+
+    .home-terminal[data-interactive] .panel-heading {
+        --heading-draw-time: calc(390ms * var(--entry-time-scale, 1));
+    }
+
+    .home-terminal[data-interactive] .panel-heading::before,
+    .home-terminal[data-interactive] .panel-heading::after {
+        mask: linear-gradient(90deg, #000 75%, transparent) left / 140% 100% no-repeat;
+        animation: heading-frame-in var(--heading-draw-time) ease-out both;
+    }
+
+    .home-terminal[data-interactive] .panel-heading > :is(h2, .skill-count) {
+        animation: left-slide-in calc(280ms * var(--entry-time-scale, 1)) var(--motion-ease) var(--heading-draw-time) both;
+    }
+
+    .home-terminal[data-interactive] #works > .panel-heading.is-changing-work {
+        --heading-fill-time: calc(330ms * var(--entry-time-scale));
+    }
+
+    .home-terminal[data-interactive] #works > .panel-heading.is-changing-work::after {
+        mask: none;
+        animation: fill-from-right var(--heading-fill-time) ease-out var(--heading-draw-time) both;
+    }
+
+    .home-terminal[data-interactive] #works > .panel-heading.is-changing-work h2 {
+        animation-name: work-heading-text;
+        animation-delay: calc(var(--heading-draw-time) + var(--heading-fill-time));
+    }
+
+    .terminal[data-interactive] #settings:not([hidden]) .settings-group {
+        animation: slide-in calc(320ms * var(--entry-time-scale, 1)) var(--motion-ease) both;
+    }
+
+    .terminal[data-interactive] .settings-group + .settings-group {
+        animation-delay: calc(55ms * var(--entry-time-scale, 1));
+    }
+
+    .workspace {
+        position: relative;
+    }
+
+    .workspace::after {
+        content: "";
+        position: absolute;
+        inset: 0.55rem 1px auto;
+        height: min(7rem, 18%);
+        background: linear-gradient(180deg, transparent, var(--light-bloom) 92%, transparent);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .home-terminal .workspace::after {
+        inset: calc(var(--screen-inset) + 1px) calc(var(--screen-inset) + 1px) auto;
+    }
+
+    .workspace.is-scanning::after {
+        animation: workspace-sweep calc(520ms * var(--entry-time-scale, 1)) ease-out both;
+    }
+
+    .workspace-panel[data-image-state="ready"] {
+        background-image: none;
+    }
+
+    .workspace-panel[data-image-state="ready"] > .panel-backdrop {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        display: block;
+        overflow: clip;
+        pointer-events: none;
+    }
+
+    .panel-backdrop::before,
+    .panel-backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .panel-backdrop::before {
+        inset: -7%;
+        background: var(--data-space) var(--panel-art) var(--panel-art-position) / var(--panel-art-size) no-repeat;
+        background-blend-mode: var(--data-background-blend);
+        animation: backdrop-drift 12s ease-in-out infinite alternate;
+    }
+
+    #profile .panel-backdrop::before {
+        animation-duration: 21s;
+        animation-direction: alternate-reverse;
+    }
+
+    #skills .panel-backdrop::before {
+        animation-name: backdrop-rise;
+        animation-duration: 22s;
+    }
+
+    .panel-backdrop::after {
+        background: var(--panel-shade);
+    }
+
+    .home-terminal .workspace-panel:not([hidden]) > .panel-heading,
+    .home-terminal .workspace-panel:not([hidden]) > :is(.archive, .profile, .skills-database, .settings-controls) {
+        position: relative;
+    }
+
+    .settings-signal {
+        display: block;
+        position: absolute;
+        z-index: -1;
+        inset: 2.8rem 0 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .settings-signal::before {
+        content: "";
+        position: absolute;
+        inset: 30% 7% 1%;
+        background: radial-gradient(ellipse at 64% 64%, var(--light-bloom), transparent 58%);
+        opacity: 0;
+        transform-origin: 64% 64%;
+    }
+
+    #settings.is-transmitting .settings-signal::before {
+        animation: circuit-pulse calc(620ms * var(--entry-time-scale, 1)) var(--motion-ease) both;
+    }
+
+}

@@ -1,0 +1,118 @@
+/* Navigation indicator, skill position gauge, image standby and profile layers. */
+.home-terminal[data-interactive] .terminal-nav {
+    --active-slide: 0%;
+    position: relative;
+}
+
+.home-terminal[data-interactive] .terminal-nav::after {
+    content: "";
+    position: absolute;
+    inset: auto auto 6px 0;
+    width: 25%;
+    height: 2px;
+    transform: translateX(var(--active-slide));
+    background: linear-gradient(90deg, transparent, var(--light-core) 28% 72%, transparent);
+    box-shadow: 0 -2px 9px var(--accent);
+    pointer-events: none;
+}
+
+.home-terminal[data-interactive] .terminal-nav a[aria-current] {
+    box-shadow: inset 0 1px var(--content-edge), inset 0 -7px 13px -10px var(--accent);
+}
+
+.skill-position {
+    grid-column: 1 / -1;
+    justify-self: center;
+    display: grid;
+    grid-template-columns: repeat(var(--skill-count, 1), minmax(0, 1fr));
+    gap: clamp(3px, 0.6vw, 8px);
+    width: min(70%, 24rem);
+    padding: 0.42rem 0.6rem;
+    border: 1px solid var(--edge);
+    background: color-mix(in srgb, var(--page) 82%, transparent);
+}
+
+.skill-position span {
+    height: 0.4rem;
+    transform: skewX(-32deg);
+    background: var(--structure);
+    box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.skill-position .is-selected {
+    background: var(--light-core);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.article-carousel {
+    overflow: hidden;
+}
+
+.module-standby {
+    position: absolute;
+    z-index: 1;
+    inset: 2px;
+    display: grid;
+    place-items: center;
+    background: var(--dark-detail);
+    color: var(--bright);
+    font: 650 clamp(0.55rem, 1.4vw, 0.82rem) / 1.4 var(--label-font);
+    letter-spacing: 0.06em;
+    text-align: center;
+    pointer-events: none;
+}
+
+[data-image-state="ready"] > .module-standby {
+    display: none;
+}
+
+[data-image-state]:not([data-image-state="ready"]) > img {
+    visibility: hidden;
+}
+
+.background-module {
+    position: relative;
+}
+
+.background-module > .module-standby {
+    inset: auto 0.65rem 0.55rem auto;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--edge);
+}
+
+.profile-portrait .module-standby {
+    inset: 0.65rem;
+    border-radius: 50%;
+}
+
+.inline-media {
+    position: relative;
+    display: block;
+    min-height: 5rem;
+}
+
+.inline-media img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.profile :is(.profile-portrait, .profile-name, .profile-facts > div, .profile-message) {
+    background: none;
+}
+
+.profile :is(.profile-portrait, .profile-name, .profile-facts > div, .profile-message)::after {
+    inset: 4px;
+    z-index: -1;
+    background: linear-gradient(125deg, var(--panel-fill-light), var(--panel-fill-dark) 70%);
+}
+
+.profile-portrait::before {
+    z-index: 0;
+    pointer-events: none;
+}
+
+.profile-portrait img {
+    position: relative;
+}

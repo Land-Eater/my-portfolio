@@ -5,134 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>【作品名】 | Riku Horiguchi Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="portfolio.css?v=44">
+    <link rel="stylesheet" href="motion.css?v=16">
+    <link rel="stylesheet" href="system-gate.css?v=11">
+    <link rel="stylesheet" href="content-sequences.css?v=14">
+    <link rel="stylesheet" href="ui-decorations.css?v=3">
+    <script src="ui-decorations.js?v=2" defer></script>
+    <script src="system-gate.js?v=11"></script>
+    <script src="media-loading.js?v=2" defer></script>
+    <script src="motion.js?v=10" defer></script>
+    <link rel="stylesheet" href="project-detail.css?v=12">
+    <link rel="stylesheet" href="styles/project-content.css?v=1">
+    <script type="module" src="project-detail.js?v=7"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
 
-    <!--
-        新しい作品ページを作るときは、このファイルを複製して使用します。
-        【 】で囲まれた部分を作品の情報に置き換えてください。
-        不要なsectionは削除して構いません。
-    -->
-
-    <h1>【作品名】</h1>
-
-    <section class="project-section">
-        <h2>概要</h2>
-        <p>【作品を一文で説明】</p>
-        <p>【作品の特徴や遊び方を説明】</p>
-    </section>
-
-    <section class="project-section project-details">
-        <h2>詳細情報</h2>
-
-        <dl>
-            <div class="project-detail-item">
-                <dt>開発期間</dt>
-                <dd>【開始年月】〜【終了年月または現在】</dd>
+    <div class="terminal project-page">
+        <header class="terminal-header">
+            <div class="identity">
+                <h1 data-project-title>【作品名】</h1>
             </div>
+            <a class="record-detail-link" href="index.html"><span aria-hidden="true">←</span> トップページへ戻る</a>
+        </header>
 
-            <div class="project-detail-item">
-                <dt>開発形態</dt>
-                <dd>【個人開発またはチーム開発】</dd>
+        <main id="main-content" class="workspace project-sections" tabindex="-1">
+            <p class="project-message" role="status" data-project-message hidden></p>
+            <div class="project-message" data-project-source>
+                <noscript><p>作品詳細の表示にはJavaScriptが必要です。</p></noscript>
+                <a href="data/project-template.md">Markdownの原稿を開く</a>
             </div>
-
-            <div class="project-detail-item">
-                <dt>開発人数</dt>
-                <dd>【人数】</dd>
-            </div>
-
-            <div class="project-detail-item">
-                <dt>担当</dt>
-                <dd>【自分の役割】</dd>
-            </div>
-
-            <div class="project-detail-item">
-                <dt>使用技術</dt>
-                <dd>【言語 / ゲームエンジン / ライブラリなど】</dd>
-            </div>
-
-            <div class="project-detail-item">
-                <dt>対応端末</dt>
-                <dd>【Windows / macOS / Webなど】</dd>
-            </div>
-
-            <div class="project-detail-item">
-                <dt>開発状況</dt>
-                <dd>【開発中または開発終了】</dd>
-            </div>
-        </dl>
-    </section>
-
-    <!-- 公開先がある場合に使用 -->
-    <section class="project-section">
-        <h2>公開・配布情報</h2>
-        <p>【公開先や配布方法の説明】</p>
-        <a href="【公開先URL】" target="_blank" rel="noopener noreferrer">公開先はこちら</a>
-    </section>
-
-    <!-- 動画がある場合に使用 -->
-    <section class="project-section">
-        <h2>デモプレイ映像</h2>
-        <iframe
-            class="youtube-video"
-            src="https://www.youtube.com/embed/【動画ID】"
-            title="【作品名】デモプレイ映像"
-            allowfullscreen
-        >
-        </iframe>
-    </section>
-
-    <section class="project-section">
-        <h2>使用技術</h2>
-        <p>【使用技術と、採用した理由を説明】</p>
-    </section>
-
-    <section class="project-section">
-        <h2>担当内容</h2>
-        <p>【プロジェクト内での自分の役割を説明】</p>
-        <ul>
-            <li>【担当した機能1】</li>
-            <li>【担当した機能2】</li>
-            <li>【担当した機能3】</li>
-        </ul>
-    </section>
-
-    <section class="project-section">
-        <h2>工夫した内容</h2>
-        <p>【何を意識して設計・実装したかを説明】</p>
-
-        <h3>問題提起</h3>
-        <p>【どのような問題があったか】</p>
-
-        <h3>解決法</h3>
-        <p>【問題に対してどのような対応をしたか】</p>
-
-        <!-- 掲載できるコードがある場合に使用 -->
-        <h3>実装したコード</h3>
-        <h4>【コードの説明】</h4>
-        <pre><code>【ここにコードを記載】
-</code></pre>
-
-        <h3>結果</h3>
-        <p>【対応によってどのような結果が得られたか】</p>
-    </section>
-
-    <section class="project-section">
-        <h2>苦労した点</h2>
-        <p>【難しかったことと、それにどう対応したか】</p>
-    </section>
-
-    <section class="project-section">
-        <h2>得た技術</h2>
-        <p>【この開発を通して身についた技術や考え方】</p>
-    </section>
-
-    <section class="project-section">
-        <h2>今後の展望</h2>
-        <p>【今後改善したいことや追加したい機能】</p>
-    </section>
-
-    <a href="index.html">← トップページへ戻る</a>
+        </main>
+    </div>
 </body>
 </html>

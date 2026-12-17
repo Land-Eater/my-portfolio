@@ -1,0 +1,212 @@
+/* Terminal frame, workspace and section headings. */
+.terminal {
+    --panel-space: clamp(0.8rem, 1.6vw, 1.25rem);
+    --rail-width: clamp(0.55rem, 1.65vw, 1.35rem);
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: clamp(0.7rem, 1.4vw, 1.1rem);
+    width: min(calc(100% - clamp(2rem, 7vw, 7rem)), 76rem);
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding: 0.75rem calc(var(--rail-width) + 0.55rem) 0.65rem;
+    border-inline: 1px solid var(--panel-edge);
+    background: linear-gradient(155deg, var(--frame-light), var(--frame-dark) 52%, var(--frame-light));
+    box-shadow: inset 0 0 0 2px var(--dark-detail), 0 1rem 2rem #0009;
+}
+
+.terminal::before,
+.terminal::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: var(--rail-width);
+    border-inline: 1px solid var(--panel-edge);
+    background: linear-gradient(90deg, var(--dark-detail), var(--structure) 38%, var(--edge) 62%, var(--frame-dark));
+    box-shadow: inset 0 0 5px var(--page);
+    pointer-events: none;
+}
+
+.terminal::before {
+    inset-inline-start: 2px;
+}
+
+.terminal::after {
+    inset-inline-end: 2px;
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.identity {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: clamp(0.55rem, 1vw, 1rem);
+    min-height: 3.5rem;
+    white-space: nowrap;
+}
+
+.identity h1 {
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 780;
+    line-height: 1.25;
+    letter-spacing: 0.05em;
+}
+
+.identity p {
+    color: var(--muted);
+    font: italic 800 clamp(0.8rem, 1.35vw, 1.05rem) / 1.25 var(--display-font);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.workspace {
+    --screen-inset: clamp(0.55rem, 1.15vw, 0.9rem);
+    min-width: 0;
+    border: 1px solid var(--panel-edge);
+    background: linear-gradient(160deg, var(--frame-light), var(--frame-dark) 52%, var(--raised));
+    box-shadow: inset 0 0 0 2px var(--dark-detail), 0 0 0 1px var(--page);
+}
+
+.home-terminal .workspace {
+    padding: var(--screen-inset);
+}
+
+.record-metadata > div {
+    --panel-cut: 0.9rem;
+    --panel-shape: polygon(0 0, 100% 0, 100% calc(100% - var(--panel-cut)), calc(100% - var(--panel-cut)) 100%, 0 100%);
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+}
+
+.record-metadata > div::before,
+.record-metadata > div::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    clip-path: var(--panel-shape);
+    pointer-events: none;
+}
+
+.record-metadata > div::before {
+    inset: 0;
+    clip-path: polygon(evenodd,
+        0 0, 100% 0, 100% calc(100% - var(--panel-cut)), calc(100% - var(--panel-cut)) 100%, 0 100%, 0 0,
+        1px 1px, 1px calc(100% - 1px), calc(100% - var(--panel-cut) - 1px) calc(100% - 1px),
+        calc(100% - 1px) calc(100% - var(--panel-cut) - 1px), calc(100% - 1px) 1px, 1px 1px);
+    background: linear-gradient(125deg, var(--bright), var(--content-edge) 72%);
+}
+
+.workspace-panel {
+    --panel-art-size: cover;
+    --panel-art-position: var(--panel-art-x, 0%) var(--panel-art-y, 100%);
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    border: 1px solid var(--content-edge);
+    background-color: var(--data-space);
+    background-image: var(--panel-shade), var(--panel-art);
+    background-size: cover, var(--panel-art-size);
+    background-position: var(--panel-art-position);
+    background-repeat: no-repeat;
+    background-blend-mode: normal, var(--data-background-blend);
+    box-shadow: inset 0 1px 6px #000a, 0 0 8px var(--light-bloom);
+}
+
+.home-terminal .workspace-panel {
+    scroll-margin-block-start: clamp(6.5rem, 11vw, 10rem);
+}
+
+@media (max-width: 48.999rem) {
+    .home-terminal .workspace-panel {
+        scroll-margin-block-start: 9rem;
+    }
+}
+
+.panel-backdrop {
+    display: none;
+}
+
+.workspace-panel > .panel-heading {
+    --heading-cut: 0.8rem;
+    --heading-shape: polygon(0 0, calc(100% - var(--heading-cut)) 0, 100% 100%, var(--heading-cut) 100%, 0 calc(100% - var(--heading-cut)));
+    position: relative;
+    isolation: isolate;
+    margin: 0.4rem var(--screen-inset) 0;
+    min-height: 2.15rem;
+    padding: 0.35rem calc(var(--heading-cut) + 0.55rem);
+    border: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 0 4px var(--light-bloom));
+}
+
+.workspace-panel > .panel-heading::before,
+.workspace-panel > .panel-heading::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    clip-path: var(--heading-shape);
+    pointer-events: none;
+}
+
+.workspace-panel > .panel-heading::before {
+    inset: 0;
+    background: color-mix(in srgb, var(--bright) 74%, var(--content-edge));
+}
+
+.workspace-panel > .panel-heading::after {
+    inset: 1px;
+    background: linear-gradient(100deg, var(--content-dark), var(--surface) 53%, var(--raised));
+}
+
+.workspace-panel > .panel-heading h2 {
+    font-family: var(--label-font);
+    font-size: clamp(0.65rem, 2.8vw, 0.9rem);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.works,
+#profile {
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+#works {
+    --panel-art: url("../images/archive-wireframe.jpg");
+    --panel-shade: linear-gradient(180deg, color-mix(in srgb, var(--page) 28%, transparent), transparent 50%, color-mix(in srgb, var(--page) 10%, transparent));
+}
+
+#profile {
+    --panel-art: url("../images/profile-data-space.jpg");
+    --panel-shade: linear-gradient(180deg, color-mix(in srgb, var(--page) 50%, transparent), color-mix(in srgb, var(--page) 20%, transparent) 70%, color-mix(in srgb, var(--page) 10%, transparent));
+}
+
+.terminal:not([data-interactive]) .workspace-panel + .workspace-panel {
+    margin-block-start: 0.65rem;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    min-height: 2.45rem;
+    margin: 1px 1px 0;
+    padding: 0.65rem var(--panel-space);
+    border-block-end: 1px solid var(--edge);
+    background: linear-gradient(90deg, var(--frame-light), var(--frame-dark) 47%, var(--raised));
+    box-shadow: inset 0 1px var(--light-bloom), 0 2px var(--dark-detail);
+}
+
+.panel-heading h2 {
+    color: var(--bright);
+    font-size: clamp(0.78rem, 3.3vw, 0.9rem);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}

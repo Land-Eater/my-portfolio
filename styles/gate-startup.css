@@ -1,0 +1,16 @@
+/* Shared gate visibility, forward release and startup stroke reveal. */
+.system-gate:is([data-mode="page"], [data-mode="startup"]) .gate-symbol { display: none; }
+@keyframes gate-field-forward {
+    from { opacity: 1; transform: perspective(800px) translateZ(0); }
+    30% { opacity: .95; }
+    to { opacity: 0; transform: perspective(800px) translateZ(550px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .system-gate[data-phase="expand"] :is(.gate-diamond, .gate-brackets) {
+        animation: gate-trace var(--gate-expand-time) ease-out both;
+    }
+    .system-gate[data-phase="active"] .gate-ticks {
+        animation: gate-tick-turn calc(900ms * var(--gate-time-scale)) linear infinite;
+    }
+}

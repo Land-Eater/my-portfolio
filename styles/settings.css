@@ -1,0 +1,113 @@
+/* Skills and settings backgrounds, theme and sound controls. */
+#skills {
+    --panel-art: url("../images/skills-data-megastructure.jpg");
+    --panel-art-y: 0%;
+    --panel-shade: linear-gradient(90deg, transparent, color-mix(in srgb, var(--page) 20%, transparent) 57%, var(--page));
+}
+
+#settings {
+    --panel-art: url("../images/settings-control-core.jpg");
+    --panel-art-x: 62%;
+    min-height: 26rem;
+    --panel-shade: linear-gradient(180deg, color-mix(in srgb, var(--page) 47%, transparent), transparent 80%);
+}
+
+.settings-controls {
+    display: grid;
+    gap: var(--panel-space);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: var(--panel-space);
+}
+
+.settings-group {
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--panel-space);
+    border: 1px solid var(--edge);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--raised) 90%, transparent), color-mix(in srgb, var(--surface) 82%, transparent));
+    accent-color: var(--accent);
+}
+
+.settings-group legend {
+    padding-inline: 0.4rem;
+    color: var(--bright);
+    font-weight: 700;
+}
+
+.theme-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.theme-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.8rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.theme-options label:has(:checked) {
+    border-color: var(--accent);
+    background: var(--content-dark);
+}
+
+.theme-options input {
+    flex: none;
+    margin: 0;
+}
+
+.theme-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.theme-choice::before {
+    content: "";
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: #ffb56b;
+}
+
+.theme-choice[data-palette="blue"]::before {
+    background: #83d9f5;
+}
+
+.settings-audio {
+    opacity: 0.55;
+}
+
+.settings-audio p {
+    margin-block-end: 0.45rem;
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+.audio-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.25rem;
+    border-block-start: 1px solid var(--line);
+}
+
+.audio-setting input[type="range"] {
+    width: min(48%, 11rem);
+    margin: 0;
+}
+
+@media (max-width: 40rem) {
+    #skills {
+        --panel-art-x: 38%;
+    }
+
+    .settings-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

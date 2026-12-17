@@ -1,0 +1,116 @@
+/* Theme interpolation, navigation flash and Works content reveal. */
+@media (prefers-reduced-motion: no-preference) {
+    :root {
+        --entry-time-scale: var(--startup-time-scale, 1);
+        transition-property: var(--theme-transition-properties, none);
+        transition-duration: calc(650ms * var(--entry-time-scale));
+        transition-timing-function: ease-in-out;
+    }
+
+    .home-terminal[data-interactive] .terminal-nav::after {
+        transition: transform 290ms cubic-bezier(.2,.7,.25,1), background 250ms ease;
+    }
+
+    .terminal-nav a {
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+    }
+
+    .terminal-nav a::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(#fff9, #fff6);
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    .terminal-nav a:is(:hover, :focus-visible)::before {
+        animation: nav-flash 460ms ease-out;
+    }
+
+    .home-terminal[data-interactive] .archive-views::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        height: 2px;
+        pointer-events: none;
+    }
+
+    .home-terminal[data-interactive] .archive-views::after {
+        inset: 0 0 auto;
+        background: linear-gradient(90deg, transparent 7%, var(--accent) 64%, #fff);
+        box-shadow: 0 0 0.5rem var(--light-core);
+        transform-origin: left;
+        opacity: 0;
+    }
+
+    .home-terminal.is-booted .archive-views::after,
+    .home-terminal .archive-views.is-refreshing::after {
+        animation: assembly-signal calc(315ms * var(--entry-time-scale)) ease-out both;
+    }
+
+    .home-terminal[data-interactive] .project-record:not([hidden]) .record-heading {
+        animation: record-title-in calc(440ms * var(--entry-time-scale)) var(--motion-ease) calc(55ms * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal[data-interactive] .project-record:not([hidden]) .record-metadata > div {
+        --row-start: calc((90ms + var(--record-row, 0) * 34ms) * var(--entry-time-scale));
+    }
+
+    .home-terminal[data-interactive] .project-record:not([hidden]) .record-metadata > div::before,
+    .home-terminal[data-interactive] .project-record:not([hidden]) .record-metadata > div::after {
+        mask: linear-gradient(90deg, #000 72%, transparent) left / 150% 100% no-repeat;
+    }
+
+    .home-terminal[data-interactive] .project-record:not([hidden]) .record-metadata > div::before {
+        animation: record-contact-in calc(410ms * var(--entry-time-scale)) var(--motion-ease) var(--row-start) both;
+    }
+
+    .home-terminal[data-interactive] .project-record:not([hidden]) .record-metadata > div::after {
+        animation: record-contact-in calc(420ms * var(--entry-time-scale)) var(--motion-ease) calc(var(--row-start) + 45ms * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal[data-interactive] .project-record:not([hidden]) :is(.record-metadata dt, .record-metadata dd) {
+        animation: left-slide-in calc(285ms * var(--entry-time-scale)) var(--motion-ease) calc(var(--row-start) + 83ms * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal[data-interactive] .project-record:not([hidden]) .record-media {
+        animation: record-monitor-in calc(545ms * var(--entry-time-scale)) var(--motion-ease) calc(136ms * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal[data-interactive] .project-record .record-media::before {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        clip-path: var(--media-shape);
+        background: color-mix(in srgb, var(--page) 91%, var(--content-dark));
+        pointer-events: none;
+    }
+
+    .home-terminal[data-interactive] .project-record .record-media > .module-standby {
+        display: grid;
+        background:
+            repeating-linear-gradient(180deg, transparent 0 9px, var(--light-bloom) 10px, transparent 11px),
+            linear-gradient(155deg, var(--content-dark), var(--dark-detail) 66%);
+        box-shadow: inset 0 0 0 1px var(--content-edge);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        animation: module-slide-in calc(225ms * var(--entry-time-scale)) var(--motion-ease) calc(136ms * var(--entry-time-scale)) both;
+    }
+
+    .home-terminal[data-interactive] .project-record .record-media[data-image-state="ready"] > .module-standby {
+        animation:
+            module-slide-in calc(225ms * var(--entry-time-scale)) var(--motion-ease) calc(136ms * var(--entry-time-scale)) backwards,
+            module-slide-out calc(335ms * var(--entry-time-scale)) ease-in-out calc(385ms * var(--entry-time-scale)) forwards;
+    }
+
+    .home-terminal[data-interactive] .project-record .record-media[data-image-state="ready"] img {
+        animation: module-image-ready calc(385ms * var(--entry-time-scale)) step-end both;
+    }
+
+    .home-terminal[data-interactive] .project-record:not([hidden]) .record-detail-link {
+        animation: left-slide-in calc(390ms * var(--entry-time-scale)) var(--motion-ease) calc(405ms * var(--entry-time-scale)) both;
+    }
+}

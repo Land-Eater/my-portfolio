@@ -5,153 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PixcelPile | Riku Horiguchi Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="portfolio.css?v=44">
+    <link rel="stylesheet" href="motion.css?v=16">
+    <link rel="stylesheet" href="system-gate.css?v=11">
+    <link rel="stylesheet" href="content-sequences.css?v=14">
+    <link rel="stylesheet" href="ui-decorations.css?v=3">
+    <script src="ui-decorations.js?v=2" defer></script>
+    <script src="system-gate.js?v=11"></script>
+    <script src="media-loading.js?v=2" defer></script>
+    <script src="motion.js?v=10" defer></script>
+    <link rel="stylesheet" href="project-detail.css?v=12">
+    <link rel="stylesheet" href="styles/project-content.css?v=1">
+    <script type="module" src="project-detail.js?v=7"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
 
-    <h1>PixcelPile</h1>
-    <p>※こちらは企画開発部がSteamで公開したPixcelPileのプロトタイプです。Steamで公開した方の開発には参加していません</p>
-
-    <section class="project-section">
-        <h2>概要</h2>
-
-        <p>企画開発部、2025年春みんげーチーム開発で開発したゲームです。</p>
-        <p>
-            テトリスのような見た目ですが特徴的なのは"形を作る"ことで相手に攻撃を行う点です。
-        </p>
-        <p>
-            ブロックには4色の色があり、同じ色で星型や数字の1の形などを作ることで相手に攻撃します。消す色によっても効果が異なり、青色なら相手に妨害、緑色なら自分のHPを回復します。
-        </p>
-        <p>ブロックを消しあって先に相手のHPを削り切った方の勝利となります。</p>
-    </section>
-
-    <section class="project-section project-details">
-        <h2>詳細情報</h2>
-
-        <dl>
-            <div class="project-detail-item">
-                <dt>開発時期</dt>
-                <dd>2025年春</dd>
+    <div class="terminal project-page">
+        <header class="terminal-header">
+            <div class="identity">
+                <h1 data-project-title>PixcelPile</h1>
             </div>
+            <a class="record-detail-link" href="index.html"><span aria-hidden="true">←</span> トップページへ戻る</a>
+        </header>
 
-            <div class="project-detail-item">
-                <dt>開発形態</dt>
-                <dd>チーム開発</dd>
+        <main id="main-content" class="workspace project-sections" tabindex="-1">
+            <p class="project-message" role="status" data-project-message hidden></p>
+            <div class="project-message" data-project-source>
+                <noscript><p>作品詳細の表示にはJavaScriptが必要です。</p></noscript>
+                <a href="data/pixcel-pile.md">Markdownの原稿を開く</a>
             </div>
-
-            <div class="project-detail-item">
-                <dt>担当</dt>
-                <dd>プログラマー</dd>
-            </div>
-
-            <div class="project-detail-item">
-                <dt>使用技術</dt>
-                <dd>C++ / Siv3D</dd>
-            </div>
-
-            <div class="project-detail-item">
-                <dt>収録作品</dt>
-                <dd>2025 Summer</dd>
-            </div>
-        </dl>
-    </section>
-
-    <section class="project-section">
-        <h2>配布情報</h2>
-        <p>サークルの公式サイトから、コミックマーケットで頒布したものをダウンロードできます。</p>
-        <p>こちらの作品が収録されているのは2025 Summerになります。</p>
-        <a href="https://panddclub.org" target="_blank" rel="noopener noreferrer">公式サイトはこちら</a>
-    </section>
-
-    <section class="project-section">
-        <h2>使用技術</h2>
-        <p>C++ / Siv3D</p>
-    </section>
-
-    <section class="project-section">
-        <h2>担当内容</h2>
-        <p>"一応"プログラマーとして初めてのプロジェクトに参加。</p>
-        <p>本当の初心者でオブジェクト指向すら知らない状態で参加しました。めちゃくちゃ大変だったのを覚えています。後に大学の授業でオブジェクト指向をやった時とても感動しました。</p>
-
-        <p>主に担当したのはブロックの落下処理です。それ以外も多少触れましたが当時初心者すぎて何を担当したか覚えていません。</p>
-    </section>
-
-    <section class="project-section">
-        <h2>工夫した内容</h2>
-        <p>
-            ブロックの落下処理を行う際に、総当たりで処理していると処理時間が長くなってしまうので"ダイナミックプログラミング"を使用して計算量を減らそうとした。
-        </p>
-
-        <h3>問題提起</h3>
-        <p>
-            ブロック(群)が独立して浮いているかを全ブロック総当たりして判断すると計算量が多くなってしまう。
-        </p>
-
-        <h3>解決法</h3>
-        <p>以下の図のように設計し、訪れたブロックをbool型配列で保存し時間を短縮しようと試みた。</p>
-        <img src="images/PixcelPilleGraph.png" alt="ブロックの探索方法を示した図" class="img1">
-
-        <h3>実装したコード</h3>
-
-        <h4>浮いているか判断するスクリプトの一部</h4>
-        <pre><code>bool BaseGame::isfloat(int32 i, int32 j, Grid&lt;bool&gt;&amp; visited) //area[i][j]
-{
-    if (i == area.height() - 1)
-    {
-        return false;
-    }
-
-    visited[i][j] = true;
-
-    if ((i &lt; area.height() - 1) &amp;&amp; (area[i + 1][j] != nullptr))
-    {
-        if (visited[i + 1][j] != true)
-        {
-            return isfloat(i + 1, j, visited);
-        }
-    }
-
-    if ((j &gt; 0) &amp;&amp; (area[i][j - 1] != nullptr))
-    {
-        if (visited[i][j - 1] != true)
-        {
-            return isfloat(i, j - 1, visited);
-        }
-    }
-
-    if ((j &lt; area.width() - 1) &amp;&amp; (area[i][j + 1] != nullptr))
-    {
-        if (visited[i][j + 1] != true)
-        {
-            return isfloat(i, j + 1, visited);
-        }
-    }
-
-    return true;
-}
-</code></pre>
-
-        <h3>結果</h3>
-        <p>実際にこの設計によって以下のメリットを得られました。</p>
-        <ul>
-            <li>実際に計算量が減り、処理が軽くなった。</li>
-            <li>浮いているか判断する関数と落とす関数を別にしたことで落とすロジック(ブロックの落ちる条件)の変更を容易にした。</li>
-        </ul>
-    </section>
-
-    <section class="project-section">
-        <h2>苦労した点</h2>
-        <p>あらゆるすべてに苦労しました。クラスという概念すら知らずに挑んだので大変でした。</p>
-    </section>
-
-    <section class="project-section">
-        <h2>得た技術</h2>
-        <p>技術として得られたことは私が未熟だったこともあり、ほとんど得られませんでした。</p>
-        <p>しかし、ゲームを作るという経験。「自分の書いたコード」が動いているのを見たことで"楽しい"と感じました。</p>
-        <p>この経験が私を"ゲーム"という分野に引き込みました。</p>
-    </section>
-
-    <a href="index.html">← トップページへ戻る</a>
+        </main>
+    </div>
 </body>
 </html>

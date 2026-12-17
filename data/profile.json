@@ -1,0 +1,17 @@
+{
+  "name": "堀口 陸",
+  "reading": "Horiguchi Riku",
+  "handle": "alion / Land-Eater",
+  "affiliation": "会津大学 学部3年",
+  "club": "企画開発部",
+  "portrait": {
+    "src": "images/Icon.JPG",
+    "alt": "プロフィール画像",
+    "width": 1392,
+    "height": 1389
+  },
+  "introduction": [
+    "ドローンについての研究室に所属。LLMなどドローン分野に限らず手を出しています。",
+    "クライアントエンジニアを目指して日々勉強中です。"
+  ]
+}

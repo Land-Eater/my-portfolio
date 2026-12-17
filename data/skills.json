@@ -1,0 +1,57 @@
+[
+  {
+    "name": "C#",
+    "start": "2025-08",
+    "experience": "Unity開発でメインに使用しています。",
+    "featured": true,
+    "category": "Primary development skill"
+  },
+  {
+    "name": "Unity",
+    "start": "2025-08",
+    "experience": "ゲーム開発に用いています。日々勉強中です。",
+    "featured": true
+  },
+  {
+    "name": "Python",
+    "start": "2026-04",
+    "experience": "授業で使用するので勉強中です。",
+    "featured": false
+  },
+  {
+    "name": "C",
+    "start": "2024-06",
+    "experience": "大学で学んだ初めての言語。アルゴリズム系の問題を解いたことがあります。",
+    "featured": false
+  },
+  {
+    "name": "C++",
+    "start": "2025-11",
+    "experience": "授業で使用しました。ゲーム開発でも1度だけ使ったことがあります。",
+    "featured": false
+  },
+  {
+    "name": "Swift",
+    "start": "2025-10",
+    "experience": "勉強会に参加した経験があります。",
+    "featured": false
+  },
+  {
+    "name": "SwiftUI",
+    "start": "2025-10",
+    "experience": "Swiftと同じく勉強会にて使用させていただきました。",
+    "featured": false
+  },
+  {
+    "name": "Blender",
+    "start": "2026-01",
+    "experience": "チーム開発にて、人手が足りない時に使用します。",
+    "featured": false
+  },
+  {
+    "name": "HTML/CSS",
+    "start": "2026-05",
+    "experience": "本ページを作成するのに使用しています。",
+    "featured": false
+  }
+]

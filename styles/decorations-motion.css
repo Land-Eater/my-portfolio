@@ -1,0 +1,69 @@
+/* Slow structural movement, quick electronic travel. No layout shifts. */
+@media (prefers-reduced-motion: no-preference) {
+    .home-terminal:not(.is-booted) .deco-account-chevrons i {
+        animation: chevron-transmit 7s ease-in-out calc(var(--account-idle-delay, 2s) + var(--segment) * 140ms) infinite;
+    }
+
+    .home-terminal:not(.is-booted) .terminal-footer nav a::after {
+        background: linear-gradient(105deg, transparent 30%, var(--light-bloom) 42%, color-mix(in srgb, var(--light-core) 65%, transparent) 49%, var(--contact) 50%, transparent 62%);
+        mix-blend-mode: screen;
+        animation: account-bold-scan 7s cubic-bezier(.4, 0, .2, 1) var(--account-idle-delay, 2s) infinite;
+    }
+
+    .home-terminal:not(.is-booted) .terminal-footer nav a .external-icon {
+        animation: account-core-charge 7s ease-in-out var(--account-idle-delay, 2s) infinite;
+    }
+
+    .home-terminal:not(.is-booted) .terminal-footer nav a .external-arrow {
+        animation: account-arrow-transmit 7s ease-in-out var(--account-idle-delay, 2s) infinite;
+    }
+
+    .deco-header-vector i {
+        animation: route-charge 12s ease-in-out calc(var(--segment) * 160ms) infinite;
+    }
+
+    .workspace-panel:not([hidden]) > .deco-settings-fragments i {
+        animation: archive-reassemble 14s ease-in-out calc(var(--segment) * 200ms) infinite;
+    }
+}
+
+@keyframes account-bold-scan {
+    0%, 5% { opacity: 0; transform: translateX(-115%); }
+    9% { opacity: 0.85; }
+    28% { opacity: 0.85; transform: translateX(115%); }
+    33%, 100% { opacity: 0; transform: translateX(115%); }
+}
+
+@keyframes chevron-transmit {
+    0%, 5% { opacity: 0.45; transform: translateX(0); }
+    12% { opacity: 1; filter: drop-shadow(0 0 3px var(--accent)); }
+    30% { opacity: 1; transform: translateX(500%); }
+    /* The reset happens outside the clipped viewport, without a reverse slide. */
+    30.01% { opacity: 1; transform: translateX(-500%); }
+    55% { opacity: 1; transform: translateX(0); }
+    65%, 100% { opacity: 0.45; transform: translateX(0); }
+}
+
+@keyframes account-core-charge {
+    0%, 5%, 35%, 100% { filter: brightness(1); transform: scale(1); }
+    13%, 19% { filter: brightness(1.9) drop-shadow(0 0 5px var(--accent)); transform: scale(1.12); }
+    26% { filter: brightness(1.15); transform: scale(1); }
+}
+
+@keyframes account-arrow-transmit {
+    0%, 19%, 39%, 100% { transform: translate(0); opacity: 1; }
+    27% { transform: translate(0.5rem, -0.5rem); opacity: 0; }
+    28% { transform: translate(-0.4rem, 0.4rem); opacity: 0; }
+    36% { transform: translate(0); opacity: 1; }
+}
+
+@keyframes archive-reassemble {
+    0%, 12%, 50%, 100% { transform: translateX(0); opacity: 0.6; }
+    24% { transform: translateX(-0.8rem); opacity: 0.2; }
+    36% { transform: translateX(0.35rem); opacity: 1; }
+}
+
+@keyframes route-charge {
+    0%, 12%, 32%, 100% { opacity: 0.5; }
+    22% { opacity: 1; filter: drop-shadow(0 0 2px var(--bright)); }
+}

@@ -1,0 +1,101 @@
+/* GitHub: draw from the root, then light the node on arrival.
+ * Qiita: keep the circuit frame in place while each code glyph loops through. */
+.github-guide, .qiita-frame-guide {
+    stroke: var(--contact);
+    opacity: 0.3;
+}
+
+.github-signal, .qiita-frame {
+    stroke: var(--light-core);
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+}
+
+.github-node {
+    fill: var(--content-dark);
+    stroke: var(--contact);
+    stroke-width: 1.5;
+}
+
+.qiita-frame { stroke-width: 1.4; }
+.terminal-footer nav .external-icon:has(> .qiita-mark) {
+    border-color: transparent;
+    box-shadow: none;
+    background: var(--dark-detail);
+}
+.qiita-code { stroke-width: 2; }
+.qiita-code-left { --glyph-step: 0ms; }
+.qiita-code-slash { --glyph-step: 160ms; }
+.qiita-code-right { --glyph-step: 320ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The two diagrams stay anchored; note retains its existing charge effect. */
+    .home-terminal:not(.is-booted) .terminal-footer nav a .external-icon:has(> :is(.github-mark, .qiita-mark)) {
+        animation: none;
+    }
+
+    .home-terminal:not(.is-booted) .github-mark > * {
+        animation-duration: 7s;
+        animation-timing-function: linear;
+        animation-delay: var(--account-idle-delay, 2s);
+        animation-iteration-count: infinite;
+        animation-fill-mode: both;
+    }
+
+    .home-terminal:not(.is-booted) .github-left { animation-name: branch-left-draw; }
+    .home-terminal:not(.is-booted) .github-right { animation-name: branch-right-draw; }
+    .home-terminal:not(.is-booted) .github-root { animation-name: branch-root-light; }
+    .home-terminal:not(.is-booted) .github-left-node { animation-name: branch-left-light; }
+    .home-terminal:not(.is-booted) .github-right-node { animation-name: branch-right-light; }
+
+    .home-terminal:not(.is-booted) .qiita-frame {
+        animation: code-frame-trace 7s linear var(--account-idle-delay, 3.2s) infinite both;
+    }
+
+    .home-terminal:not(.is-booted) .qiita-code {
+        animation: code-glyph-loop 7s ease-in-out calc(var(--account-idle-delay, 3.2s) + var(--glyph-step)) infinite;
+    }
+}
+
+@keyframes branch-left-draw {
+    0%, 6% { stroke-dashoffset: 100; opacity: 1; }
+    24%, 82% { stroke-dashoffset: 0; opacity: 1; }
+    92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes branch-right-draw {
+    0%, 30% { stroke-dashoffset: 100; opacity: 1; }
+    52%, 82% { stroke-dashoffset: 0; opacity: 1; }
+    92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes branch-root-light {
+    0%, 82% { fill: var(--light-core); stroke: var(--bright); }
+    92%, 100% { fill: var(--content-dark); stroke: var(--contact); }
+}
+
+@keyframes branch-left-light {
+    0%, 23.9%, 92%, 100% { fill: var(--content-dark); stroke: var(--contact); filter: none; }
+    24%, 27% { fill: var(--light-core); stroke: var(--light-core); filter: drop-shadow(0 0 3px var(--bright)); }
+    33%, 82% { fill: var(--bright); stroke: var(--light-core); filter: drop-shadow(0 0 1px var(--accent)); }
+}
+
+@keyframes branch-right-light {
+    0%, 51.9%, 92%, 100% { fill: var(--content-dark); stroke: var(--contact); filter: none; }
+    52%, 55% { fill: var(--light-core); stroke: var(--light-core); filter: drop-shadow(0 0 3px var(--bright)); }
+    61%, 82% { fill: var(--bright); stroke: var(--light-core); filter: drop-shadow(0 0 1px var(--accent)); }
+}
+
+@keyframes code-frame-trace {
+    0%, 5% { stroke-dashoffset: 100; opacity: 0.3; filter: none; }
+    19% { stroke-dashoffset: 0; opacity: 1; filter: drop-shadow(0 0 2px var(--bright)); }
+    28%, 77% { stroke-dashoffset: 0; opacity: 0.8; filter: none; }
+    92%, 100% { stroke-dashoffset: -100; opacity: 0.3; filter: none; }
+}
+
+@keyframes code-glyph-loop {
+    0%, 18% { transform: translateX(0); }
+    36% { transform: translateX(28px); }
+    36.01% { transform: translateX(-28px); }
+    58%, 100% { transform: translateX(0); }
+}
