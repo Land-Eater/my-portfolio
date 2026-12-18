@@ -1,5 +1,5 @@
-// Set to false after reviewing the animation to restore first-visit playback.
-const replayStartupForReview = true;
+// Only the dedicated review player should replay startup on every load.
+const replayStartupForReview = Boolean(window.portfolioReviewClock);
 const startupSpeed = Number(document.documentElement.dataset.startupSpeed) || 1;
 const startupTimeScale = 1 / startupSpeed;
 document.documentElement.style.setProperty("--startup-time-scale", startupTimeScale);
@@ -11,6 +11,9 @@ function playStartupRing() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) return;
+
+    const navigation = performance.getEntriesByType("navigation")[0];
+    if (!replayStartupForReview && navigation?.type === "back_forward") return;
 
     if (!replayStartupForReview) {
         const seenKey = "my-portfolio:startup-seen";
@@ -66,7 +69,3 @@ function playStartupRing() {
 }
 
 playStartupRing();
-
-window.addEventListener("pageshow", (event) => {
-    if (event.persisted && replayStartupForReview) playStartupRing();
-});

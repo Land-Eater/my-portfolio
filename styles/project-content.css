@@ -2,6 +2,7 @@
 .project-page .project-section-body {
     padding: clamp(1.15rem, 2.8vw, 2rem);
     line-height: 1.95;
+    text-align: left;
 }
 
 .project-section-body > :is(p, ul, ol, pre),
@@ -34,6 +35,44 @@
     margin-block-start: 0.4rem;
 }
 
+.project-distribution .project-section-body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem 1.5rem;
+}
+
+.project-distribution .project-section-body > p { margin: 0; }
+.project-distribution .project-section-body > p:first-child {
+    grid-column: 1 / -1;
+    max-width: none;
+}
+
+.project-distribution .project-section-body > p > a {
+    display: inline-block;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--bright);
+    background: linear-gradient(130deg, var(--control-fill), var(--control-shade));
+    color: var(--light-core);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.project-distribution .project-section-body > p > a:is(:hover, :focus-visible) {
+    background: var(--control-hover);
+}
+
+.project-distribution blockquote {
+    min-width: 0;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-inline-start: 2px solid var(--content-edge);
+    background: var(--dark-detail);
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.9;
+}
+
 .project-page .project-section .project-illustration {
     display: block;
     max-width: 42rem;
@@ -58,12 +97,19 @@
     margin-block: 1.2rem 1.75rem;
     padding: 1.25rem;
     line-height: 1.75;
+    text-align: left;
 }
 
 @media (min-width: 49rem) {
     .project-overview {
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
         gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+}
+
+@media (max-width: 48.999rem) {
+    .project-distribution .project-section-body {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

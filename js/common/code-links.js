@@ -60,7 +60,21 @@
         const config = await data;
         const title = element("p", "source-collection-title", "実装コード資料");
         const note = createNotice([config.collectionNotice ?? "Git履歴からAIで抜粋した、担当範囲の参考資料です。"], true);
-        collection.replaceChildren(title, createLink(config.collectionUrl, "全作品のコード資料"), note);
+        collection.replaceChildren(title, createLink(config.collectionUrl, "全作品のコードを見る"), note);
+    }
+
+    function addProjectShortcut() {
+        const header = document.querySelector(".project-page > .terminal-header");
+        if (!header || header.querySelector(".source-jump")) return;
+        const back = header.querySelector(".record-detail-link");
+        const actions = element("div", "project-header-actions");
+        const jump = element("a", "source-link source-jump");
+        jump.href = "#project-code-heading";
+        const icon = element("span", "source-link-icon", "</>");
+        icon.setAttribute("aria-hidden", "true");
+        jump.append(icon, element("span", "", "担当コードを見る"));
+        back.before(actions);
+        actions.append(jump, back);
     }
 
     async function renderProject() {
@@ -86,6 +100,8 @@
         const anchor = headings.find(item => item.textContent.trim() === "担当内容") ?? headings[0];
         if (anchor) anchor.closest(".project-section").after(section);
         else projectMain.append(section);
+        addProjectShortcut();
+        projectMain.dispatchEvent(new Event("portfolio:projectcontentready"));
     }
 
     if (collection) renderCollection();

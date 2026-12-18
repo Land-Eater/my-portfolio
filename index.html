@@ -7,21 +7,23 @@
     <title>Riku Horiguchi Portfolio</title>
     <script src="review/animations.js?v=1"></script>
     <script src="review/clock.js?v=2"></script>
-    <script src="theme.js"></script>
-    <link rel="stylesheet" href="portfolio.css?v=44">
-    <link rel="stylesheet" href="motion.css?v=16">
-    <link rel="stylesheet" href="system-gate.css?v=11">
-    <link rel="stylesheet" href="content-sequences.css?v=14">
-    <link rel="stylesheet" href="ui-decorations.css?v=3">
-    <link rel="stylesheet" href="styles/code-links.css?v=2">
-    <script src="code-links.js?v=2" defer></script>
-    <script src="ui-decorations.js?v=2" defer></script>
-    <script src="system-gate.js?v=12"></script>
-    <script src="media-loading.js?v=4" defer></script>
-    <script src="motion.js?v=10" defer></script>
-    <script src="portfolio.js?v=14" defer></script>
-    <script src="script.js?v=4" defer></script>
-    <script src="articles.js?v=7" defer></script>
+    <script src="js/common/theme.js"></script>
+    <link rel="stylesheet" href="styles/portfolio.css?v=45">
+    <link rel="stylesheet" href="styles/motion.css?v=16">
+    <link rel="stylesheet" href="styles/system-gate.css?v=11">
+    <link rel="stylesheet" href="styles/content-sequences.css?v=14">
+    <link rel="stylesheet" href="styles/ui-decorations.css?v=4">
+    <link rel="stylesheet" href="styles/code-links.css?v=4">
+    <script src="js/common/code-links.js?v=5" defer></script>
+    <link rel="stylesheet" href="styles/portfolio-about.css?v=2">
+    <script src="js/home/portfolio-about.js?v=2" defer></script>
+    <script src="js/common/ui-decorations.js?v=2" defer></script>
+    <script src="js/motion/system-gate.js?v=12"></script>
+    <script src="js/common/media-loading.js?v=4" defer></script>
+    <script src="js/motion/motion.js?v=10" defer></script>
+    <script src="js/home/portfolio.js?v=16" defer></script>
+    <script src="js/home/skills.js?v=4" defer></script>
+    <script type="module" src="js/home/articles.js?v=8"></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -40,7 +42,7 @@
             <p class="startup-status">起動中</p>
         </div>
     </div>
-    <script src="startup-ring.js?v=7"></script>
+    <script src="js/motion/startup-ring.js?v=8"></script>
 
     <div class="terminal home-terminal">
         <header class="terminal-header">
@@ -294,10 +296,17 @@
                     </div>
                 </section>
 
-                <section class="legacy-panel footer-panel" aria-labelledby="legacy-heading">
-                    <h2 id="legacy-heading">以前のポートフォリオ</h2>
-                    <a class="legacy-link" href="legacy/index.html" target="_blank" rel="noopener noreferrer">旧版を見る <span aria-hidden="true">↗</span></a>
-                </section>
+                <div class="footer-secondary">
+                    <section class="legacy-panel footer-panel" aria-labelledby="legacy-heading">
+                        <h2 id="legacy-heading">以前のポートフォリオ</h2>
+                        <a class="legacy-link" href="legacy/index.html" target="_blank" rel="noopener noreferrer">旧版を見る <span aria-hidden="true">↗</span></a>
+                    </section>
+                    <section class="portfolio-about-panel footer-panel" aria-label="このポートフォリオについて">
+                        <button class="portfolio-about-trigger" type="button" aria-haspopup="dialog" aria-controls="portfolio-about-dialog">
+                            <span>このポートフォリオについて</span><span aria-hidden="true">＋</span>
+                        </button>
+                    </section>
+                </div>
             </div>
         </footer>
     </div>

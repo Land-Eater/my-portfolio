@@ -142,10 +142,14 @@ async function loadWorks() {
     }
 
     const selectedWorkKey = "my-portfolio:selected-work";
-    let selected = records.at(-1);
+    let selected = records[0];
     try {
+        const restoreKey = "my-portfolio:restore-work";
+        const restoreSelection = sessionStorage.getItem(restoreKey) === "1" ||
+            performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+        sessionStorage.removeItem(restoreKey);
         const savedId = (window.portfolioReviewClock && new URLSearchParams(location.search).get("review-work")) ||
-            sessionStorage.getItem(selectedWorkKey);
+            (restoreSelection ? sessionStorage.getItem(selectedWorkKey) : null);
         selected = records.find(record => record.article.id === savedId) ?? selected;
     } catch {
         // Keep the default selection when session storage is unavailable.
@@ -156,12 +160,12 @@ async function loadWorks() {
             record.article.hidden = record !== selected;
             record.button.setAttribute("aria-pressed", String(record === selected));
         }
+        try {
+            sessionStorage.setItem(selectedWorkKey, selected.article.id);
+        } catch {
+            // Selecting a work still works when session storage is unavailable.
+        }
         if (selectedByUser) {
-            try {
-                sessionStorage.setItem(selectedWorkKey, selected.article.id);
-            } catch {
-                // Selecting a work still works when session storage is unavailable.
-            }
             views.dispatchEvent(new Event("portfolio:workchange", { bubbles: true }));
         }
     }

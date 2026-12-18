@@ -1,0 +1,102 @@
+/* File tabs share the site's terminal palette; code remains selectable text. */
+.code-viewer {
+    min-width: 0;
+    margin-block: 1.25rem 2rem;
+    text-align: left;
+}
+
+.code-viewer-tabs {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) var(--page);
+}
+
+.code-viewer-tab {
+    position: relative;
+    flex: 0 0 auto;
+    max-width: min(30rem, 85vw);
+    padding: 0.65rem 1.3rem 0.65rem 0.9rem;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-bottom: 0;
+    border-radius: 0;
+    background: linear-gradient(135deg, var(--raised), var(--surface));
+    color: var(--muted);
+    font: 600 0.8rem / 1.4 var(--label-font);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.code-viewer-tab[aria-selected="true"] {
+    border-color: var(--bright);
+    background: linear-gradient(120deg, var(--content-dark), var(--surface));
+    box-shadow: inset 0 2px var(--bright);
+    color: var(--light-core);
+}
+
+.code-viewer-tab:is(:hover, :focus-visible) {
+    color: var(--light-core);
+    background: var(--control-shade);
+}
+.code-viewer-tab:focus-visible { outline-offset: -4px; }
+
+.code-viewer-surface {
+    min-width: 0;
+    border: 1px solid var(--content-edge);
+    background: var(--page);
+    box-shadow: inset 0 1px var(--light-bloom);
+}
+
+.code-viewer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--edge);
+    background: var(--dark-detail);
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+.code-viewer-caption { color: var(--body-label); }
+.code-viewer-count { flex: none; color: var(--muted); }
+
+.code-viewer-panel {
+    height: clamp(20rem, 56dvh, 35rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) var(--page);
+}
+.code-viewer-panel[hidden] { display: none; }
+.code-viewer-panel:focus-visible { outline-offset: -3px; }
+
+.project-section-body .code-viewer-source {
+    min-width: 100%;
+    width: max-content;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    line-height: 1.7;
+    tab-size: 4;
+}
+.project-section-body .code-viewer-source code { font-size: 0.82rem; }
+.code-viewer-note {
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.68rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 36rem) {
+    .code-viewer-toolbar { flex-wrap: wrap; padding-inline: 0.65rem; }
+    .code-viewer-tab { padding-inline-start: 0.7rem; font-size: 0.75rem; }
+    .project-section-body .code-viewer-source { padding: 0.8rem; }
+}

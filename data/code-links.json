@@ -1,11 +1,12 @@
 {
-  "collectionUrl": "REPLACE_WITH_COLLECTION_FOLDER_URL",
+  "collectionUrl": "https://github.com/Land-Eater/For-code-check",
   "collectionNotice": "Git履歴からAIで抜粋した、担当範囲の参考資料です。",
   "projectFolders": {
     "pixcel-pile": "REPLACE_WITH_PIXCELPILE_FOLDER_URL",
-    "access-to-your-5-girls": "REPLACE_WITH_FIVE_GIRLS_FOLDER_URL",
-    "choco-travel": "REPLACE_WITH_CHOCO_TRAVEL_FOLDER_URL",
-    "super-ball": "REPLACE_WITH_SUPERBALL_FOLDER_URL"
+    "access-to-your-5-girls": "https://github.com/Land-Eater/For-code-check/tree/main/access-to-your-5-girls",
+    "choco-travel": "https://github.com/Land-Eater/For-code-check/tree/main/choko-tabi",
+    "super-ball": "REPLACE_WITH_SUPERBALL_FOLDER_URL",
+    "precursor": "https://github.com/Land-Eater/For-code-check/tree/main/precursor"
   },
   "extractionNotice": [
     "掲載コードは、Gitの編集履歴をもとにAIを用いて担当範囲を抜粋した閲覧用の参考資料です。",

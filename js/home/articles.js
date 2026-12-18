@@ -1,3 +1,5 @@
+import { loadArticleCatalog } from "./article-catalog.js?v=1";
+
 const articleSources = [
     { service: "Qiita", pattern: /^https:\/\/qiita\.com\/Land-Eater\/items\/[a-z0-9]+$/i },
     { service: "note", pattern: /^https:\/\/note\.com\/alphalion\/n\/[a-z0-9]+$/i },
@@ -56,7 +58,7 @@ async function loadArticles() {
     const rotationInterval = 9000;
 
     const [catalog, qiita] = await Promise.allSettled([
-        fetchPortfolioData("data/articles.json"),
+        loadArticleCatalog(),
         fetchQiitaArticles(),
     ]);
     const cached = catalog.status === "fulfilled" ? catalog.value : [];

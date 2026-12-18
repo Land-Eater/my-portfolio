@@ -6,9 +6,14 @@
     }
 
     .home-terminal[data-interactive] {
-        /* Leave room for the footer without compressing the Works panel. */
-        block-size: max(100dvh, 54rem);
-        padding-block-end: max(0.65rem, calc(100dvh - 58rem + 0.65rem));
+        /* Grow the document when records or the stacked footer need more room. */
+        block-size: auto;
+        min-block-size: max(100dvh, 54rem);
+        grid-template-rows: auto minmax(min-content, 1fr) auto;
+    }
+
+    .home-terminal[data-interactive] .workspace {
+        display: grid;
     }
 
     .terminal[data-interactive] .workspace-panel {
@@ -16,6 +21,12 @@
         overflow-y: auto;
         scrollbar-width: thin;
         scrollbar-color: var(--edge) transparent;
+    }
+
+    .home-terminal[data-interactive] .workspace-panel {
+        block-size: auto;
+        min-block-size: 30rem;
+        overflow: clip;
     }
 
     .archive:has(.project-selector:not([hidden])) {
@@ -215,11 +226,5 @@
 @media (prefers-reduced-motion: reduce) {
     .startup-overlay {
         display: none;
-    }
-}
-
-@media (min-width: 49rem) {
-    .home-terminal[data-interactive] #works {
-        overflow: clip;
     }
 }

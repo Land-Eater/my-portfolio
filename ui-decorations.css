@@ -1,5 +1,0 @@
-/* Optional ornamental layer, separated from layout and startup choreography. */
-@import url("styles/decorations.css?v=2");
-@import url("styles/decorations-motion.css?v=2");
-@import url("styles/service-icons.css?v=2");
-@import url("styles/service-signals.css?v=1");

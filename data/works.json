@@ -83,5 +83,27 @@
       "height": 1408
     },
     "detailUrl": "superball.html"
+  },
+  {
+    "id": "precursor",
+    "title": "Precursor",
+    "lang": "en",
+    "role": "PL / プログラマーほか",
+    "responsibility": "プレイヤー制御・ギミック",
+    "teamSize": 8,
+    "technologies": [
+      "Unity",
+      "C#",
+      "QFramework",
+      "Cinemachine"
+    ],
+    "period": "2026年8月〜現在",
+    "image": {
+      "src": "images/precursor_title.png",
+      "alt": "Precursorのタイトル画面",
+      "width": 2338,
+      "height": 1316
+    },
+    "detailUrl": "precursor.html"
   }
 ]

@@ -1,11 +1,25 @@
-import MarkdownIt from "./vendor/markdown-it/markdown-it-15.0.3.min.mjs";
+import MarkdownIt from "../../vendor/markdown-it/markdown-it-15.0.3.min.mjs";
 import { renderProjectArticleCards } from "./project-article-cards.js?v=1";
+import { configureCodeFences, renderCodeViewers } from "./project-code-viewer.js?v=1";
+import { configureProjectNavigation } from "./project-navigation.js?v=1";
 
 const markdown = new MarkdownIt({ html: false });
+configureCodeFences(markdown);
 const main = document.querySelector(".project-sections");
 const title = document.querySelector("[data-project-title]");
 const message = main.querySelector("[data-project-message]");
 const source = main.querySelector("[data-project-source]");
+configureProjectNavigation(main);
+
+// Consume this once on the home page, so a fresh visit still starts at the top.
+document.querySelector(".terminal-header .record-detail-link").addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try {
+        sessionStorage.setItem("my-portfolio:restore-work", "1");
+    } catch {
+        // Returning home remains available when storage is unavailable.
+    }
+});
 
 function createMedia(content, className = "record-media") {
     const frame = document.createElement("div");
@@ -51,6 +65,9 @@ function createVideo(link) {
 }
 
 function formatSection(section, body) {
+    if (section.querySelector("h2").textContent.trim() === "配布情報") {
+        section.classList.add("project-distribution");
+    }
     const onlyChild = body.childElementCount === 1 ? body.firstElementChild : null;
     if (onlyChild?.matches("table") && onlyChild.tHead.rows[0].cells.length === 2) {
         section.classList.add("project-specs");
@@ -158,6 +175,7 @@ async function loadProject() {
             }
         }
         if (introduction.childElementCount) sections.prepend(introduction);
+        renderCodeViewers(sections);
         title.textContent = heading.textContent;
         document.title = `${title.textContent} | Riku Horiguchi Portfolio`;
         main.append(sections);

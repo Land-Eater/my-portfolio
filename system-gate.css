@@ -1,5 +1,0 @@
-/* Stylesheet entry point. Keep imports in this order to preserve the cascade. */
-@import url("styles/gate-viewport.css?v=1");
-@import url("styles/gate-keyframes.css?v=2");
-@import url("styles/detail-navigation.css?v=1");
-@import url("styles/gate-startup.css?v=1");

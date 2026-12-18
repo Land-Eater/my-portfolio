@@ -2,14 +2,14 @@
   {
     "name": "C#",
     "start": "2025-08",
-    "experience": "Unity開発でメインに使用しています。",
+    "experience": "Unity開発でメインに使用しています。\n最近はUnityに依存しないピュアなC#も勉強しています。",
     "featured": true,
     "category": "Primary development skill"
   },
   {
     "name": "Unity",
     "start": "2025-08",
-    "experience": "ゲーム開発に用いています。日々勉強中です。",
+    "experience": "ゲーム開発に用いています。日々勉強中です。\n最近では、ECSについて勉強しています",
     "featured": true
   },
   {

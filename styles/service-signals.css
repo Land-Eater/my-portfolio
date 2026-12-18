@@ -24,9 +24,9 @@
     background: var(--dark-detail);
 }
 .qiita-code { stroke-width: 2; }
-.qiita-code-left { --glyph-step: 0ms; }
+.qiita-code-left { --glyph-step: 320ms; }
 .qiita-code-slash { --glyph-step: 160ms; }
-.qiita-code-right { --glyph-step: 320ms; }
+.qiita-code-right { --glyph-step: 0ms; }
 
 @media (prefers-reduced-motion: no-preference) {
     /* The two diagrams stay anchored; note retains its existing charge effect. */
