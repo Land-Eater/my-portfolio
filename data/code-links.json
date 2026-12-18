@@ -1,0 +1,15 @@
+{
+  "collectionUrl": "REPLACE_WITH_COLLECTION_FOLDER_URL",
+  "collectionNotice": "Git履歴からAIで抜粋した、担当範囲の参考資料です。",
+  "projectFolders": {
+    "pixcel-pile": "REPLACE_WITH_PIXCELPILE_FOLDER_URL",
+    "access-to-your-5-girls": "REPLACE_WITH_FIVE_GIRLS_FOLDER_URL",
+    "choco-travel": "REPLACE_WITH_CHOCO_TRAVEL_FOLDER_URL",
+    "super-ball": "REPLACE_WITH_SUPERBALL_FOLDER_URL"
+  },
+  "extractionNotice": [
+    "掲載コードは、Gitの編集履歴をもとにAIを用いて担当範囲を抜粋した閲覧用の参考資料です。",
+    "履歴だけでは共同編集や共通部分を正確に区別できないため、担当範囲やコードの帰属を完全に示すものではありません。",
+    "プロジェクト全体のソースコードではなく、依存ファイルや前後の処理が省かれている場合があります。"
+  ]
+}
