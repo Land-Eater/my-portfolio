@@ -1,5 +1,4 @@
-// Only the dedicated review player should replay startup on every load.
-const replayStartupForReview = Boolean(window.portfolioReviewClock);
+const isStartupReview = Boolean(window.portfolioReviewClock);
 const startupSpeed = Number(document.documentElement.dataset.startupSpeed) || 1;
 const startupTimeScale = 1 / startupSpeed;
 document.documentElement.style.setProperty("--startup-time-scale", startupTimeScale);
@@ -13,18 +12,8 @@ function playStartupRing() {
     if (reducedMotion.matches) return;
 
     const navigation = performance.getEntriesByType("navigation")[0];
-    if (!replayStartupForReview && navigation?.type === "back_forward") return;
-
-    if (!replayStartupForReview) {
-        const seenKey = "my-portfolio:startup-seen";
-        try {
-            if (localStorage.getItem(seenKey)) return;
-            localStorage.setItem(seenKey, "1");
-        } catch {
-            // Avoid replaying on every visit when storage is unavailable.
-            return;
-        }
-    }
+    // A fresh visit or reload plays startup; returning through history does not.
+    if (!isStartupReview && navigation?.type === "back_forward") return;
 
     const ring = overlay.querySelector(".startup-ring");
     const value = ring.querySelector(".startup-value");
