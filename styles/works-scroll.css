@@ -1,0 +1,18 @@
+/* Keep Works summaries at the original five-row height as metadata grows. */
+.archive .record-metadata {
+    block-size: 20rem;
+    min-block-size: 0;
+    grid-auto-rows: min-content;
+    align-content: start;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bright) var(--surface);
+    scrollbar-gutter: stable;
+    padding-inline-end: 0.35rem;
+    scroll-padding-block: 0.35rem;
+}
+
+.archive .record-metadata:focus-visible {
+    outline-offset: 2px;
+}

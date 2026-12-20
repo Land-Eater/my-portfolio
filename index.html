@@ -8,7 +8,7 @@
     <script src="review/animations.js?v=1"></script>
     <script src="review/clock.js?v=2"></script>
     <script src="js/common/theme.js"></script>
-    <link rel="stylesheet" href="styles/portfolio.css?v=45">
+    <link rel="stylesheet" href="styles/portfolio.css?v=48">
     <link rel="stylesheet" href="styles/motion.css?v=16">
     <link rel="stylesheet" href="styles/system-gate.css?v=11">
     <link rel="stylesheet" href="styles/content-sequences.css?v=14">
@@ -21,7 +21,7 @@
     <script src="js/motion/system-gate.js?v=12"></script>
     <script src="js/common/media-loading.js?v=4" defer></script>
     <script src="js/motion/motion.js?v=10" defer></script>
-    <script src="js/home/portfolio.js?v=16" defer></script>
+    <script src="js/home/portfolio.js?v=18" defer></script>
     <script src="js/home/skills.js?v=4" defer></script>
     <script type="module" src="js/home/articles.js?v=8"></script>
 </head>
@@ -42,7 +42,7 @@
             <p class="startup-status">起動中</p>
         </div>
     </div>
-    <script src="js/motion/startup-ring.js?v=9"></script>
+    <script src="js/motion/startup-ring.js?v=10"></script>
 
     <div class="terminal home-terminal">
         <header class="terminal-header">
@@ -79,13 +79,13 @@
                 <template id="project-template">
                     <article class="project-record">
                         <header class="record-heading">
-                            <h3><span hidden></span></h3>
+                            <div class="record-title-row"><h3><span hidden></span></h3></div>
                             <span class="stepped-line" aria-hidden="true"></span>
                         </header>
                         <div class="record-media">
                             <img loading="lazy" alt="">
                         </div>
-                        <dl class="record-metadata">
+                        <dl class="record-metadata" tabindex="0" aria-label="作品情報（上下にスクロールできます）">
                             <div><dt>役割</dt><dd data-field="role"></dd></div>
                             <div><dt>担当範囲</dt><dd data-field="responsibility"></dd></div>
                             <div><dt>開発人数</dt><dd data-field="teamSize"></dd></div>
@@ -142,7 +142,7 @@
                 <noscript><p class="skill-message">スキル一覧の表示にはJavaScriptが必要です。</p></noscript>
                 <div class="skills-database" hidden>
                     <div class="skill-selector" role="group" aria-label="スキルを選択">
-                        <ul class="skill-options"></ul>
+                        <ul class="skill-options" aria-label="スキル一覧（上下にスクロールできます）"></ul>
                     </div>
                     <div class="skill-display">
                         <p class="skill-selection" lang="en"></p>

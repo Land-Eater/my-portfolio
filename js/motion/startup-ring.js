@@ -12,8 +12,18 @@ function playStartupRing() {
     if (reducedMotion.matches) return;
 
     const navigation = performance.getEntriesByType("navigation")[0];
-    // A fresh visit or reload plays startup; returning through history does not.
+    // History and dedicated detail transitions keep their immediate return behavior.
     if (!isStartupReview && navigation?.type === "back_forward") return;
+
+    if (!isStartupReview) {
+        try {
+            const seenKey = "my-portfolio:startup-seen-in-tab";
+            if (sessionStorage.getItem(seenKey)) return;
+            sessionStorage.setItem(seenKey, "1");
+        } catch {
+            // Startup remains available when browser storage is blocked.
+        }
+    }
 
     const ring = overlay.querySelector(".startup-ring");
     const value = ring.querySelector(".startup-value");

@@ -109,14 +109,39 @@ async function loadWorks() {
             field.textContent = fields[field.dataset.field];
         }
 
+        if (typeof work.leadership === "string" && work.leadership.trim()) {
+            const leadership = document.createElement("div");
+            leadership.className = "record-leadership";
+            const label = document.createElement("dt");
+            label.textContent = "役職";
+            const value = document.createElement("dd");
+            value.textContent = work.leadership.trim();
+            leadership.append(label, value);
+            article.querySelector(".record-metadata").prepend(leadership);
+        }
+
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = title;
+        const buttonTitle = document.createElement("span");
+        buttonTitle.className = "project-option-title";
+        buttonTitle.textContent = title;
+        button.append(buttonTitle);
         if (work.lang) {
             heading.lang = work.lang;
             button.lang = work.lang;
         }
         button.setAttribute("aria-controls", article.id);
+
+        if (typeof work.badge === "string" && work.badge.trim()) {
+            const badge = document.createElement("span");
+            badge.className = "work-badge";
+            badge.lang = "en";
+            badge.textContent = work.badge.trim();
+            if (work.badge.trim().toUpperCase() === "HOT") badge.setAttribute("aria-label", "HOT：注目作品");
+            article.querySelector(".record-title-row").append(badge);
+            button.append(badge.cloneNode(true));
+            button.classList.add("has-work-badge");
+        }
 
         const item = document.createElement("li");
         item.append(button);

@@ -1,0 +1,31 @@
+/* Extra skills scroll inside the existing screen instead of enlarging it. */
+@media (min-width: 49rem) {
+    .skills-database {
+        block-size: clamp(23rem, calc(100dvh - 27rem), 29rem);
+        min-block-size: 0;
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .skill-selector {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+        min-block-size: 0;
+    }
+
+    .skill-options,
+    .skill-display {
+        min-block-size: 0;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--bright) var(--surface);
+        scrollbar-gutter: stable;
+    }
+
+    .skill-options {
+        grid-auto-rows: min-content;
+        align-content: start;
+        padding-inline-end: 0.35rem;
+        scroll-padding-block: 0.35rem;
+    }
+}

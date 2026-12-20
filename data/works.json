@@ -23,6 +23,7 @@
   {
     "id": "five-girls",
     "title": "Access to your 5 girls",
+    "badge": "HOT",
     "lang": "en",
     "role": "プログラマー",
     "responsibility": "ゲーム内の時間システム設計など",
@@ -87,8 +88,10 @@
   {
     "id": "precursor",
     "title": "Precursor",
+    "badge": "HOT",
     "lang": "en",
-    "role": "PL / プログラマーほか",
+    "leadership": "プロジェクトリーダー",
+    "role": "プログラマーほか",
     "responsibility": "プレイヤー制御・ギミック",
     "teamSize": 8,
     "technologies": [

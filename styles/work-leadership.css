@@ -1,0 +1,12 @@
+/* Keep the memory-module silhouette, with light fill and dark contacts. */
+.record-metadata > .record-leadership::after {
+    background:
+        linear-gradient(var(--dark-detail) 0 calc(50% - 2px), transparent calc(50% - 2px) calc(50% + 2px), var(--dark-detail) calc(50% + 2px))
+            right var(--band-top) / var(--band-width) var(--band-height) no-repeat,
+        linear-gradient(110deg, var(--light-core), var(--accent));
+}
+
+.record-leadership :is(dt, dd) {
+    color: var(--dark-detail);
+    font-weight: 800;
+}

@@ -15,7 +15,7 @@
   {
     "name": "Python",
     "start": "2026-04",
-    "experience": "授業で使用するので勉強中です。",
+    "experience": "授業で使用するので勉強中です。AIや自然言語処理系の授業で使用します。",
     "featured": false
   },
   {
@@ -28,6 +28,12 @@
     "name": "C++",
     "start": "2025-11",
     "experience": "授業で使用しました。ゲーム開発でも1度だけ使ったことがあります。",
+    "featured": false
+  },
+  {
+    "name": "Java",
+    "start": "2025-05",
+    "experience": "オブジェクト指向の学習に使用しました。大学の授業での使用が主です。",
     "featured": false
   },
   {
@@ -52,6 +58,12 @@
     "name": "HTML/CSS",
     "start": "2026-05",
     "experience": "本ページを作成するのに使用しています。",
+    "featured": false
+  },
+  {
+    "name": "JavaScript",
+    "start": "2026-05",
+    "experience": "使用経験の説明は準備中です。",
     "featured": false
   }
 ]
